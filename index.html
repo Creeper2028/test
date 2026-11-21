@@ -2220,7 +2220,7 @@ const Weapons = {
         "p13": { type: "Passive", name: "Drown", branch: "[Panic Activation]", desc: "When you activate sinking on enemy with <-30 SP, forcibly activate panic on them (45s CD)", icon: "Skill-Icons/Drown.png", cost: 1, requirement: ["p6"] },
         "p14": { type: "Passive", name: "Ebb and Flow", branch: "[SP Balance]", desc: "At 0+ SP, take -10% damage. At <0 SP, take +10% damage", icon: "Skill-Icons/EbbFlow.png", cost: 1, requirement: ["p7"] },
         "p15": { type: "Passive", name: "Sticks and Stones", branch: "[Damage Reduction]", desc: "At 0+ SP, when taking damage greater than 5% of your max HP, consume 10 SP to reduce the damage by 50% and briefly provide flinch immunity (10s CD)", icon: "Skill-Icons/SticksNStones.png", cost: 1, requirement: ["p7"] },
-        "p16": { type: "Auxilary Ability", name: "Mind Blast", branch: "[Ability]", desc: "[Unclashable]\n[1] [On Use] Lose 10 SP\n[On Hit] Inflict 3 Sinking and +3 Sinking Count\n[On Hit] At 30+ SP, spend 5 SP to activate Sinking Deluge on target (10 Base DMG) (50%-100%)", icon: "Skill-Icons/MindBlast.png", cost: 1, requirement: ["p8"] },
+        "p16": { type: "Auxilary Ability", name: "Mind Blast", branch: "[Ability]", desc: "[Unclashable]\n[1] [On Use] Lose 10 SP\n[On Hit] Inflict 3 Sinking and +3 Sinking Count\n[On Hit] At 30+ SP, spend 5 SP to activate Sinking Deluge on target (10 Base DMG) (50%-100%)", icon: "Skill-Icons/MindBlast.png", cost: 3, requirement: ["p8"] },
         
         "p17": { type: "Passive", name: "Cognitive Bias", branch: "[Cooldown Reduction]", desc: "Final M1 reduces your current longest cooldown by 15% of its original CD and increases your shortest by 10%", icon: "Skill-Icons/CognitiveBias.png", cost: 1, requirement: ["p9"] },
         "p18": { type: "Passive", name: "Machine Learning", branch: "[Cooldown Reduction]", desc: "Winning 2 clashes in a row within 5 seconds reduces all skill cooldowns by 15% (6s CD)", icon: "Skill-Icons/MachineLearning.png", cost: 1, requirement: ["p9"] },
@@ -2232,12 +2232,12 @@ const Weapons = {
       },
       Temperance: {
         "t1": { type: "Passive", name: "Eagle Eye", branch: "[Fragile]", desc: "Deal +10% damage to targets with Fragile or Feeble", icon: "Skill-Icons/EagleEye.png", cost: 1, requirement: [] },
-        "t2": { type: "Passive", name: "Muscle", branch: "[Strength]", desc: "Strength applied onto you is +5% (from +10%) more effective", icon: "Skill-Icons/Muscle.png", cost: 1, requirement: [] },
+        "t2": { type: "Passive", name: "Muscle", branch: "[Strength]", desc: "Strength applied onto you is +5% (from +10%) more effective (bonus capped at +15%)", icon: "Skill-Icons/Muscle.png", cost: 1, requirement: [] },
         
         "t3": { type: "Passive", name: "Puncture", branch: "[Conditional Damage Buff]", desc: "Deal +5% damage to targets with Rupture", icon: "Skill-Icons/Puncture.png", cost: 1, requirement: ["t1"] },
         "t4": { type: "Auxilary Ability", name: "Analyze Weakness", branch: "[Ability]", desc: "[Unclashable]\n[1] [On Use] Inflict 2 Fragile for 10 seconds (1 Base DMG) (1%-1%)", icon: "Skill-Icons/AnalyzeWeakness.png", cost: 1, requirement: ["t1"] },
         "t5": { type: "Passive", name: "Blaze", branch: "[Conditional Damage Buff]", desc: "Deal +5% damage to targets with Burn", icon: "Skill-Icons/Blaze.png", cost: 1, requirement: ["t1"] },
-        "t6": { type: "Passive", name: "Overwhelm", branch: "[Strength]", desc: "When winning 2 clashes in a row within 5 seconds, gain 2 Strength for 5 seconds", icon: "Skill-Icons/Overwhelm.png", cost: 1, requirement: ["t2"] },
+        "t6": { type: "Passive", name: "Overwhelm", branch: "[Strength]", desc: "When winning 2 clashes in a row within 5 seconds, gain 2 Strength for 5 seconds (10s CD)", icon: "Skill-Icons/Overwhelm.png", cost: 1, requirement: ["t2"] },
         "t7": { type: "Auxilary Ability", name: "Ace up the Sleeve", branch: "[Ability]", desc: "[1] [On Use] Gain 10 Strength for 2 seconds\n[On Heads] Either gain 5 Feeble for 6 seconds or 2 Strength for 3 seconds\n[After Attack] Gain 20 Rupture and 2 Bind for 6 seconds", icon: "Skill-Icons/PlaceHolder.png", cost: 1, requirement: ["t2"] },
         
         "t8": { type: "Passive", name: "Barbed", branch: "[Rupture]", desc: "On Clash Win, inflict +2 Rupture Count (6s CD)", icon: "Skill-Icons/Barbed.png", cost: 1, requirement: ["t3"] },
@@ -3251,7 +3251,7 @@ addXpBtn.addEventListener('click', () => {
 removeXpBtn.addEventListener('click', () => {
       if (currentGrade === 9 && currentXP === 0) return;
       if (skillPoints <= 0) return;
-      skillPoints -= 1;
+      if (currentOrigin === "Washed Up Fixer") {skillPoints -= 2} else {skillPoints -= 1}
       currentXP -= 1;
       skillPointDisplay.textContent = `${skillPoints}`;
       if (currentXP < 0) {
