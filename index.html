@@ -3251,11 +3251,12 @@ addXpBtn.addEventListener('click', () => {
 removeXpBtn.addEventListener('click', () => {
       if (currentGrade === 9 && currentXP === 0) return;
       if (skillPoints <= 0) return;
-      if (currentOrigin === "Washed Up Fixer") {skillPoints -= 2} else {skillPoints -= 1}
+      skillPoints -= 1
       currentXP -= 1;
       skillPointDisplay.textContent = `${skillPoints}`;
       if (currentXP < 0) {
         currentXP = 2;
+        if (currentOrigin === "Washed Up Fixer") {skillPoints -= 1}
         currentGrade += 1;
         if (currentGrade > 9) {
           currentGrade = 9;
