@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Purgatorio Builder v0.35</title>
+  <link href="https://fonts.googleapis.com/css2?family=Denk+One&display=swap" rel="stylesheet">
+  <title>Purgatorio Builder v0.4</title>
   <style>
+    
     body { margin: 0; overflow: hidden; font-family: sans-serif; background: #000; }
     .ui-group.hidden > *, 
-    .skill-group.hidden { display: none !important; }
+    .skill-group.hidden { display: none; }
 
     .HiddenERLKING {
       position: absolute;
@@ -174,9 +176,9 @@
       top: 6%;
       left: 100%;
       right: auto;
-      width: 800px;
+      width: 1800px;
       height: 90%;
-      max-width: 90vw;
+      max-width: 92vw;
       max-height: 850px;
       transform: translateX(0);
       background: #1c1c1c;
@@ -196,7 +198,7 @@
 
     .new-build-btn {
       position: absolute;
-      top: 60px;
+      top: 48px;
       left: 10px;
       padding: 5px 12px;
       background: #1c1c1c;
@@ -209,13 +211,14 @@
       text-transform: uppercase;
       cursor: pointer;
       transition: background 0.2s, color 0.2s, border-color 0.2s;
+      z-index: 999999999;
     }
     .new-build-btn:hover { background: #2a2a2a; color: #fff; border-color: #b89e53; }
     .new-build-btn:active { transform: scale(0.96); }
 
     .share-build-btn {
       position: absolute;
-      top: 90px;            
+      top: 78px;            
       left: 10px;
       padding: 5px 12px;
       background: #1c1c1c;
@@ -237,11 +240,15 @@
     body.side-panel-open .side-panel { left: 50%; transform: translateX(-50%); }
 
     .side-panel-body {
-      padding: 10px 25px 25px 25px;
-      overflow-y: auto;
-      flex-grow: 1;
-      font-size: 15px;
-    }
+  padding: 10px 25px 25px 25px;
+  overflow-y: auto;
+  flex-grow: 1;
+  font-size: 15px;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
 
     .side-panel-toggle {
       position: absolute;
@@ -268,23 +275,31 @@
     .side-panel-toggle:hover { background: #333; }
     body.side-panel-open .side-panel-toggle { right: 100%; }
 
-    .side-panel-header {
+ .side-panel-header {
   display: flex;
-  flex-direction: column;  
-  align-items: stretch;
-  padding: 15px 20px 10px 20px;
+  flex-direction: column;
+  padding: 0;
   gap: 10px;
   flex-shrink: 0;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  padding: 0 20px 15px 20px;
 }
 
 .panel-tabs {
   display: flex;
   width: 100%;
+  box-sizing: border-box;
+  background-color: #171717;
   border-bottom: 1px solid #3e3b2b;
+  border-radius: 8px 8px 0 0;
 }
 
 .panel-tab {
-  flex: 1 1 50%;
+  flex: 1;
   padding: 10px 8px;
   background: transparent;
   border: none;
@@ -298,13 +313,16 @@
   transition: color 0.2s, border-color 0.2s, background 0.2s;
 }
 
-.panel-tab:hover { color: #9c7139; }
+.panel-tab:hover {
+  color: #9c7139;
+}
 
 .panel-tab.active {
   color: #b38243;
   border-bottom: 2px solid #b38243;
   background: rgba(184, 158, 83, 0.06);
 }
+
 
 .panel-tab-content { 
   position: relative;
@@ -1092,6 +1110,13 @@
   flex-shrink: 0;
 }
 
+.trait-row.trait-blocked {
+  opacity: 0.4;
+  filter: grayscale(0.1);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .Description-Container {
   position: absolute;
   top: 57%;
@@ -1258,7 +1283,6 @@
 
 
 
-/* Equipment sub-tab row */
 .equipment-buttons-row {
   display: flex;
   gap: 8px;
@@ -1270,13 +1294,13 @@
   flex: 1;
   padding: 8px 10px;
   background: #1c1c1c;
-  border: 1px solid #433120;
+  border: 2px solid #312821;
   border-radius: 6px;
-  color: #a09a86;
+  background: linear-gradient(to top, #171017 0%, #262326 100%);
+  color: #c2842d;
   font-family: monospace;
   font-size: 13px;
   letter-spacing: 1px;
-  text-transform: uppercase;
   cursor: pointer;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
@@ -1300,7 +1324,521 @@
   position: relative;
 }
 .equip-sub-panel.hidden {
-  display: none !important;
+  display: none;
+}
+
+
+.weapon-grid {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); 
+  gap: 12px;
+  padding: 10px 5px;
+  height: 83%;
+  width: 36.5%;
+  left: 0%;
+  bottom: 10% ;
+  overflow-y: auto;
+  align-content: start;
+
+  background: linear-gradient(to top, #171717 0%, #100110 100%);
+  border: 3px solid #312821;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.weapon-grade-section {
+  grid-column: 1 / -1;
+  color: #c7872e;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #433120;
+  padding: 10px 0 4px 0;
+  margin-top: 6px;
+}
+
+
+
+.weapon-card {
+  position: relative;
+  background: linear-gradient(to top, #120e0f 0%, #0c050c 100%);
+  border: 2px solid #593e27;
+  border-radius: 12px;
+  
+  width: 100%;
+  padding-bottom: 100%; 
+  
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+  box-sizing: border-box;
+}
+
+.weapon-card:hover {
+  border-color: #956a44;
+  box-shadow: 0 0 12px rgba(184, 158, 83, 0.3), inset 0 0 15px rgba(0,0,0,0.8);
+}
+
+.weapon-card.selected {
+  border-color: #956a44;
+  box-shadow: 0 0 15px #956a44, inset 0 0 15px rgba(0,0,0,0.8);
+}
+
+.weapon-card.equipped {
+  border-color: #956a44;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.weapon-card.equipped::after {
+  content: "EQUIPPED";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.65);
+  color: #b89e53;
+  font-family: monospace;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  z-index: 5;
+}
+
+.weapon-card .weapon-name {
+  position: absolute;
+  top: 8px;
+  left: 5px;
+  color: #aa7529;
+  font-family: monospace;
+  font-size: 19px;
+  font-weight: bold;
+  z-index: 2;
+  text-shadow: 1px 1px 2px #000;
+  pointer-events: none;
+}
+
+.weapon-card .weapon-icon {
+  position: absolute;
+  inset: 0;
+  background-size: 95%; /* 60%? */
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.weapon-card .weapon-grade {
+  position: absolute;
+  bottom: 20px;
+  right: 5px;
+  color: #c4c4c4;
+  font-family: monospace;
+  font-size: 22px;
+  font-weight: bold;
+  z-index: 2;
+  text-shadow: 1px 1px 2px #000;
+  pointer-events: none;
+}
+
+.weapon-card .weapon-slots {
+  position: absolute;
+  bottom: 0px;
+  right: 5px;
+  color: #664f2d;
+  font-family: monospace;
+  font-size: 22px;
+  font-weight: bold;
+  z-index: 2;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.weapon-slot-unequip {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  background: #1c1c1c;
+  border: 2px solid #593e27;
+  border-radius: 50%;
+  color: #b89e53;
+  font-family: monospace;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.weapon-slot-unequip:hover {
+  background: #3a1010;
+  color: #ff5555;
+  border-color: #ff5555;
+}
+
+.weapon-slot-unequip:active {
+  transform: scale(0.92);
+}
+
+.weapon-tooltip {
+  position: fixed;
+  height: 12.5%;
+  width: 37%;
+  bottom: 4%;
+  left: 1.5%;
+  border: 3px solid #302519;
+  border-radius: 5px;
+  background: linear-gradient(to top, #191511 0%, #272327 100%);
+  margin-top: 0;
+  pointer-events: pointer;
+  z-index: 2000;
+}
+
+.weapon-skills {
+  position: fixed;
+  height: 83%;
+  width: 54%;
+  bottom: 4%;
+  left: 41%;
+  border: 3px solid #302519;
+  border-radius: 5px;
+  background: linear-gradient(to top, #171717 0%, #100110 100%);
+  z-index: 990;
+
+  display: flex;
+  flex-direction: row; 
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px; 
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.weapon-skill-slot {
+  position: relative;
+  width: 105px;
+  height: 105px;
+  margin-top: 20px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+
+.weapon-skill-slot.selected {
+  transform: scale(1.1);
+  filter: brightness(1.3) drop-shadow(0 0 8px #ffffff89);
+}
+
+.weapon-skill-info {
+  display: none; 
+  position: fixed;
+  bottom: 5%;
+  left: 43%;
+  width: 50%;
+  height: 63%;
+  padding: 15px;
+  border-radius: 5px;
+  font-family: monospace;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  z-index: 9999;
+}
+
+.weapon-skill-info .function-text {
+  font-size: 23px; 
+  line-height: 1.5; 
+}
+
+.weapon-skill-info .coin-data {
+  margin-left: 20px;
+  flex: 1;
+}
+
+.weapon-skill-info .function-text {
+  flex-wrap: wrap;
+  word-break: break-word;
+}
+
+.weapon-skill-info .coin-icons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.weapon-skill-info .coin-main-icon,
+.weapon-skill-info .coin-power-icon {
+  flex-shrink: 0;
+  position: relative; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.weapon-skill-info .coin-main-icon {
+  font-size: 26px;
+  width: 50px;
+  height: 50px;
+}
+
+.weapon-skill-info .coin-power-icon {
+  font-size: 22px;
+  width: 40px;
+  height: 40px;
+}
+
+.weapon-skill-info.active {
+  display: flex;
+}
+
+#weaponSkillInfoContainer .base-dmg-text {
+  display: none;
+}
+
+
+.skill-info-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  border-bottom: 1px solid #433120;
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+}
+
+.skill-info-desc {
+  color: #a09a86;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.skill-info-stats {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.weapon-skill-name {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  
+  font-family: 'Arial Black', Impact, sans-serif; 
+  font-size: 12px; 
+  font-weight: 900; 
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  text-transform: none; 
+
+  text-shadow: 
+    -1px -1px 0 #000,  
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000,
+     0px  2px 4px rgba(0,0,0,0.8);
+      
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+}
+.weapon-skill-slot:hover {
+  transform: scale(1.1);
+}
+
+.weapon-skill-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  width: 100%; 
+  height: 100%; 
+  
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 2;
+}
+
+.weapon-skill-slot:hover::after {
+  opacity: 1;
+}
+
+.wt-title {
+  position: absolute;
+  left: 22.5%;
+  color: #ca892e;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.wt-desc {
+  position: absolute;
+  height: 100%;
+  width: 65%;
+  top: 13%;
+  color: #7b6948;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.wt-stat {
+  position: absolute;
+  height: 90%;
+  width: 90%;
+  top: 35%;
+  left: 86%;
+  color: #7c6a49;
+  font-size: 45px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.wt-stat-label {
+  position: absolute;
+  height: 90%;
+  width: 90%;
+  top: 30%;
+  left: 70%;
+  color: #c0832e;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.wt-Icon {
+  position: absolute;
+  height: 45%;
+  width: 45%;
+  top: 42.5%;
+  right: 1%;
+  background-image: url('Sword.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.Weapon-slot {
+  position: fixed;
+  height: 10%; 
+  width: 17.5%;
+  bottom: 20%;
+  left: 1.5%;
+  border: 2px solid #402e1e;
+  border-radius: 6px;
+  background: linear-gradient(to top, #211e1a 0%, #0e000e 100%);
+  font-family: monospace;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+  cursor: pointer;
+}
+
+#WeaponSlot2 {
+  left: calc(4% + 17.5%); 
+}
+
+.Weapon-slot.linked-slot {
+  opacity: 0.4;
+  pointer-events: none;
+  border-color: #201810;
+}
+
+.Weapon-slot.linked-slot .weapon-slot-unequip {
+  display: none;
+}
+
+.slot-equipped-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px 12px;
+  box-sizing: border-box;
+}
+
+.slot-header {
+  display: flex;
+  justify-content: space-between;
+  color: #ca892e;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.slot-grade {
+  color: #7b6948;
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.slot-icon-row {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.slot-icon {
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.2));
+}
+
+.weapon-slot-unequip {
+  top: 88%;
+  left: 30%;
+  width: 40%;
+  padding: 6px 0;
+  background: rgba(28, 28, 28, 0.8);
+  border: 1px solid #593e27;
+  border-radius: 4px;
+  color: #b89e53;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.weapon-slot-unequip:hover {
+  background: #3a1010;
+  color: #ff5555;
+  border-color: #ff5555;
+}
+
+.weapon-slot-unequip:active {
+  transform: scale(0.98);
 }
 
 
@@ -1349,6 +1887,451 @@ body:not(.side-panel-open) .Character {
   overflow: hidden;
 }
 
+#equip-tab-weapon {
+  position: relative;
+  height: 55vh;
+  max-height: 600px;
+  min-height: 300px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.ability-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+#equip-tab-abilities {
+  position: relative;
+  height: 55vh;
+  max-height: 600px;
+  min-height: 300px;
+  width: 100%;
+  overflow: visible;
+}
+
+.ability-grid {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); 
+  gap: 12px;
+  padding: 10px 5px;
+  height: 100%;
+  width: 36.5%;
+  left: 0%;
+  top: 0% ;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  align-content: start;
+
+  background: linear-gradient(to top, #171717 0%, #100110 100%);
+  border: 3px solid #312821;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.ability-card {
+  position: relative;
+  background-image: url('Skill-Icon.png');
+  background-size: cover; 
+  background-position: center;
+  
+  
+  width: 110px; 
+  height: 110px;
+  
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+  overflow:visible;
+}
+
+.ability-card:hover {
+  border-color: #8a6fbf;
+}
+
+.ability-card.selected {
+  border-color: #8a6fbf;
+}
+
+.ability-card.equipped {
+  border-color: #8a6fbf;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.ability-card.equipped::after {
+  content: "EQUIPPED";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.65);
+  color: #8a6fbf;
+  font-family: monospace;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  z-index: 5;
+}
+
+.Ability-slot .slot-header {
+  position: absolute;
+  bottom: 100%;
+  color: #ffffff;
+  font-size: 12px; 
+}
+
+.Ability-slot .slot-header span {
+  color: #ffffff; 
+}
+
+.Ability-slot .slot-icon-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  width: 100%;
+}
+
+.Ability-slot .slot-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto; 
+  background-size: contain;
+  background-position: center;
+  position: relative;
+  top: 5px; 
+}
+
+.Ability-slot .weapon-slot-unequip {
+  position: absolute;
+  top: 116%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  width: 80%; 
+  padding: 6px 0;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s;
+}
+
+
+.Ability-slot .weapon-slot-unequip:hover {
+  background: #3d3d3d;
+  color: #fff;
+  box-shadow: 0 0 10px #000000;
+}
+
+
+
+.ability-card .weapon-name {
+  position: absolute;
+  bottom: 110px;
+  left: 30px;
+  color: #ffffff; 
+  font-family: monospace;
+  font-size: 15px;
+  font-weight: bold;
+  z-index: 2;
+  text-shadow: 1px 1px 2px #000;
+  pointer-events: none;
+  width: 90%;
+  word-wrap: break-word;
+}
+
+.ability-card .weapon-icon {
+  position: absolute;
+  inset: 20%; 
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ability-slots-container {
+  position: fixed;
+  bottom: 4.5%;
+  left: 20%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 30px; 
+  z-index: 100;
+}
+
+.Ability-slot {
+  position: relative; 
+  height: 100px;
+  width: 100px;
+  
+  background-image: url('Skill-Icon.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  font-family: monospace;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+  cursor: pointer;
+}
+
+.ability-skills {
+  position: fixed;
+  height: 83%;
+  width: 54%;
+  bottom: 4%;
+  left: 41%;
+  border: 3px solid #302519;
+  border-radius: 5px;
+  background: linear-gradient(to top, #171717 0%, #100110 100%);
+  z-index: 99000;
+  display: flex;
+  flex-direction: row; 
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px; 
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.ability-skill-info {
+  display: none; 
+  position: fixed; 
+  bottom: 5%;
+  left: 43%;
+  width: 50%;
+  height: 63%;
+  z-index: 99999;
+  
+  padding: 15px;
+  font-family: monospace;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto; 
+}
+
+.ability-skill-info.active {
+  display: flex;
+}
+
+.ability-skill-info .function-text {
+  font-size: 23px; 
+  line-height: 1.5; 
+}
+
+.ability-skill-info .coin-data {
+  flex-grow: 1;
+  word-wrap: break-word;
+  margin-top: 5px;
+}
+
+
+.ability-skill-info .function-text {
+  flex-wrap: wrap;
+  word-break: break-word;
+}
+
+.ability-skill-info .coin-icons {
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  flex-shrink: 0;
+  width: 50px;
+}
+
+.ability-skill-info .coin-main-icon,
+.ability-skill-info .coin-power-icon {
+  flex-shrink: 0;
+  position: relative; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ability-skill-info .coin-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start; 
+  gap: 15px;
+  width: 100%;
+}
+
+.ability-skill-info .coin-main-icon {
+  width: 45px;
+  height: 45px;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.ability-skill-info .coin-power-icon {
+  width: 35px; 
+  height: 35px;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+#abilitySkillsContainer .weapon-skill-slot {
+  position: relative;
+  width: 105px;
+  height: 105px;
+  margin-top: 35px; 
+  
+  background-image: url('Skill-Icon.png'); 
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#abilitySkillsContainer .weapon-skill-icon {
+  position: absolute;
+  width: 70%;
+  height: 70%;
+  
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  background-color: transparent; 
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+}
+
+#abilitySkillsContainer .weapon-skill-name {
+  position: absolute;
+  bottom: calc(100% + 8px); 
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  
+  width: max-content;
+  max-width: 130px;
+  white-space: normal;
+  
+  font-family: 'Arial Black', Impact, sans-serif; 
+  font-size: 12px; 
+  font-weight: 900; 
+  color: #ffffff;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0px 2px 4px rgba(0,0,0,0.8);
+  pointer-events: none;
+  z-index: 10;
+}
+
+#abilitySkillsContainer .weapon-skill-slot:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2) drop-shadow(0 0 8px #ffffff); 
+}
+
+
+.attr-container {
+  display: flex;
+  flex-direction: row; 
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.attr-tag {
+  font-family: inherit; 
+  font-size: 20px; 
+  line-height: 1.5;
+  letter-spacing: normal; 
+  margin-bottom: 5px;
+}
+
+.function-text {
+  font-family: monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e0e0e0;
+}
+
+.coin-row {
+  display: flex;
+  flex-direction: row; 
+  align-items: flex-start;
+  gap: 15px;
+  background: #0a0a0a00;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.coin-icons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 45px;
+  flex-shrink: 0;
+}
+
+.coin-main-icon {
+  width: 40px;
+  height: 40px;
+  background-image: url('Coin.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: monospace;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.coin-power-icon {
+  width: 30px;
+  height: 30px;
+  background-image: url('CoinPower.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Denk One', sans-serif;
+  font-size: 14px;
+  font-weight: normal;
+  color: #fff;
+   -webkit-text-stroke: 6px black; 
+  paint-order: stroke fill;
+
+}
+
+.coin-data {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.mult-dmg { color: #dd0101; }
+.mult-stagger { color: #f5f500; }
+.mult-flinch { color: #40afec; }
 
   </style>
 </head>
@@ -1357,22 +2340,19 @@ body:not(.side-panel-open) .Character {
 <div class="HiddenERLKING"></div>
 
 <div class="side-panel" id="sidePanel">
- <div class="side-panel-header">
   <div class="panel-tabs">
     <button class="panel-tab active" data-tab="character">Build Info</button>
     <button class="panel-tab" data-tab="equipment">Equipment</button>
   </div>
+ <div class="side-panel-header">
   <button class="new-build-btn" id="newBuildBtn" title="Reset everything to zero">New Build</button>
   <button class="share-build-btn" id="shareBuildBtn" title="Copy a shareable link to this build">Share Build</button>
 </div>
 
 <div class="trait-tooltip" id="traitTooltip"></div>
-
 <div class="side-panel-body">
-
   <button class="side-panel-toggle" id="sidePanelToggle" aria-label="Toggle Character Info">&lt;</button>
 
-  <!-- Character tab -->
    
   <div class="panel-tab-content" id="tab-character">
 
@@ -1500,17 +2480,32 @@ body:not(.side-panel-open) .Character {
 
   <div class="panel-tab-content hidden" id="tab-equipment">
   <div class="equipment-buttons-row">
-    <button class="equip-sub-btn active" data-equip-tab="weapon">Weapon</button>
+    <button class="equip-sub-btn active" data-equip-tab="weapon">Weapons</button>
     <button class="equip-sub-btn" data-equip-tab="abilities">Abilities</button>
     <button class="equip-sub-btn" data-equip-tab="equips">Equips</button>
   </div>
 
-  <div class="equip-sub-panel" id="equip-tab-weapon">
-    <div class="tab-placeholder">Weapon selection still W.I.P.</div>
-  </div>
+ <div class="equip-sub-panel" id="equip-tab-weapon">
+  <div class="weapon-grid" id="weaponGrid"></div>
+  <div class="weapon-tooltip" id="weaponTooltip"></div>
+  <div class="Weapon-slot" id="WeaponSlot1"></div>
+  <div class="Weapon-slot" id="WeaponSlot2"></div>
+  <div class="weapon-skills" id="weaponSkillsContainer"></div>
+  <div class="weapon-skill-info" id="weaponSkillInfoContainer"></div>
+</div>
+
   <div class="equip-sub-panel hidden" id="equip-tab-abilities">
-    <div class="tab-placeholder">Abilities still W.I.P.</div>
-  </div>
+  <div class="ability-grid" id="abilityGrid"></div>
+  <div class="ability-slots-container">
+  <div class="Ability-slot" id="AbilitySlot1"></div>
+  <div class="Ability-slot" id="AbilitySlot2"></div>
+  <div class="Ability-slot" id="AbilitySlot3"></div>
+  <div class="Ability-slot" id="AbilitySlot4"></div>
+</div>
+  <div class="ability-skills" id="abilitySkillsContainer"></div>
+  <div class="ability-skill-info" id="abilitySkillInfoContainer"></div>
+</div>
+
   <div class="equip-sub-panel hidden" id="equip-tab-equips">
     <div class="Character"></div>
     <div class="tab-placeholder">Equips still W.I.P.</div>
@@ -1537,7 +2532,7 @@ body:not(.side-panel-open) .Character {
 
 <div class="ui-group" id="uiGroup">
   <div class="Background"></div>
-  <div class="Version">Purgatorio Builder v0.35</div>
+  <div class="Version">Purgatorio Builder v0.4</div>
   <div class="Frame">FOR PURGATORIO DEMO 2.5</div>
 
   <div class="button-row">
@@ -1667,7 +2662,7 @@ const Origins = {
     [1]: "Time consuming actions take 20% less Time (Applies to everyone)",
     [2]: "Start Jobs with 1 Haste for 60 seconds",
     },
-    Description: "Being in a Nest doesn't always guaranteed fair and just treatment. T corp. allots everyone different viewpoints of time based on their social standing. literally giving more time to the wealthy. From this, you know how to effectively partition your time, allowing for tasks to be quickly done."
+    Description: "Bein in a Nest doesn't always guaranteed fair and just treatment. T corp. allots everyone different viewpoints of time based on their social standing. literally giving more time to the wealthy. From this, you know how to effectively partition your time, allowing for tasks to be quickly done."
   },
   "Syndicate": {
     Bonuses: {
@@ -1954,151 +2949,1786 @@ const Equipment = {
 };
 
 
+const Statuses = {
+  "Resilence": "#ffa303",
+  "Rupture": "#0cffc2",
+  "Tremor Burst": "#ffc800",
+  "Tremor": "#ffc800",
+  "Rat's Guide To Survival": "#ff0000",
+  "Bleed": "#ff0000",
+  "Sinking Deluge": "#0037ff",
+  "Sinking": "#0037ff",
+  "Strength": "#ff0000",
+  "Fragile": "#af26ff",
+  "Paralyze": "#ffea02",
+  "Feeble": "#ff0000",
+  "Haste": "#ffb44a",
+  "Bind": "#836143",
+  "Poise": "#c2f4ff",
+  "Burn": "#e13000",
+  "Sharpened": "#9c9c9c",
+  "Reload": "#ffbf04",
+  "Ammo - Augment": "#ffbf04",
+  "Ammo - Blast": "#ffbf04",
+  "Ammo": "#ffbf04",
+  "Prepared Ammo": "#ffbf04",
+  "Charge": "#00b3ff",
+  "Shield": "#0084ff",
+  "Protection": "#0abeff",
+  "Bloody Light": "#cd37ff",
+  "Moonflux": "#cd37ff",
+  "Syzygy": "#d34fff",
+};
+
+const Events = {
+  "On Use": "#0abeff",
+  "Clash Win": "#f97d00",
+  "On Hit": "#81f800",
+  "Heads Hit": "#c7ff73",
+  "On Heads": "#c7ff73",
+  "On Tails": "#27560a",
+  "Before Hit": "#81f800",
+  "On Reuse": "#62ffbe",
+  "After Attack": "#81f800",
+  "On Kill": "#81f800",
+  "On Dodge": "#beffff",
+}
+
+const Attributes = {
+  "Power Counter": "#f97d00",
+  "Unbreakable": "#b80e0e",
+  "Multi-Hit": "#ffff59",
+}
 
 const AuxiliaryAbilities = {
   /* INSTINCTS */
   "Wallop": {
-    Cooldown: 12,
-  }
+    Icon: "Skill-Icons/Wallop.png",
+    Attributes: [],
+    Description: "Throw a powerful haymaker that deals high Stagger damage, and easily flinches enemies.",
+    Coins: {
+      ["I"]: {
+        BaseDamage: 11,
+        DamageRange: "50%-100%",
+        StaggerMult: 3.0,
+        FlinchMult: 2.2,
+        CoinPower: 7,
+        Function: "",
+      }, 
+    },
+  },
+  
+  "Obliterate": {
+    Icon: "Skill-Icons/Obliterate.png",
+    Attributes: ["Unbreakable"],
+    Description: "Wind up for a wide shoulder bash.",
+    Coins: {
+      ["I"]: {
+        BaseDamage: 13,
+        DamageRange: "100%-150%",
+        StaggerMult: 0.5,
+        FlinchMult: 4.0,
+        CoinPower: 17,
+        Function: "[Before Hit] Deal +20% damage per Strength on self (max. 100%)\n[Before Hit] Deal +10% damage per Bleed on target (max. 100%)\n[On Kill] Gain 3 Strength for 8 seconds",
+      }, 
+   },
+  },
+
+  "Heavy Strike": {
+    Icon: "Skill-Icons/HeavyStrike.png",
+    Attributes: [],
+    Description: "Wind up for a wide shoulder bash.",
+    Coins: {
+      ["I"]: {
+        BaseDamage: 11,
+        DamageRange: "80%-120%",
+        StaggerMult: 1.2,
+        FlinchMult: 4.0,
+        CoinPower: 12,
+        Function: "[On Use] Gain 1 Resilence for 1 seconds\n[Clash Win] Inflict +2 Tremor Count\n[On Hit] Inflict 8 Tremor\n[On Hit] Tremor Burst",
+      }, 
+   },
+  },
+
+/* FORTITUDE */
+  "Brace Up": {
+    Icon: "Skill-Icons/BraceUp.png",
+    Attributes: [],
+    Description: "Prepare for incoming blows.",
+    Coins: {
+      ["I"]: {
+        BaseDamage: 0,
+        DamageRange: "1%-1%",
+        StaggerMult: 0.0,
+        FlinchMult: 0.0,
+        CoinPower: 0,
+        Function: "[On Use] Gain 1 Resilence for 5 seconds",
+      }, 
+   },
+  },
+
+  "Adept Guard": {
+    Icon: "Skill-Icons/AdeptGuard.png",
+    Attributes: ["Passive"],
+    Description: "With your highly honed guarding skills, you stand ready for any attack.",
+    Coins: {
+      ["I"]: {
+        BaseDamage: 0,
+        DamageRange: "0%-0%",
+        StaggerMult: 0.0,
+        FlinchMult: 0.0,
+        CoinPower: 0,
+        Function: "[Passive] The startup of Guard (F) is replaced with a [Power Guard] that doesn't affect Sanity on clash (2s CD)",
+      }, 
+   },
+  },
+
+/* PRUDENCE */
+
+"Recursive Thinking": {
+    Icon: "Skill-Icons/Think.png",
+    Attributes: [],
+    Description: "Reframe your thinking, refunding a portion of your last ability’s cooldown.",
+    Coins: {
+      ["I"]: {
+        BaseDamage: 0,
+        DamageRange: "1%-1%",
+        StaggerMult: 0.0,
+        FlinchMult: 0.0,
+        CoinPower: 0,
+        Function: "[On Use] Lose 15 SP\n[On Use] Reduce the cooldown of the last skill used by 40%",
+      }, 
+   },
+  },
+  
+  "Focus Burst": {
+    Icon: "Skill-Icons/FocusBurst.png",
+    Attributes: ["Unclashable", "Multi-Hit"],
+    Description: "Focus your mind before unleashing your willpower, knocking back nearby foes.",
+    Coins: {
+      ["I"]: {
+        BaseDamage: 8,
+        DamageRange: "75%-90%",
+        StaggerMult: 0.9,
+        FlinchMult: 1.0,
+        CoinPower: 0,
+        Function: "[On Use] Lose 5 SP\n[On Hit] Inflict +2 Sinking Count and 1 Feeble for 5 seconds",
+      }, 
+   },
+  },
+
+  "Mind Blast": {
+    Icon: "Skill-Icons/MindBlast.png",
+    Attributes: ["Unclashable"],
+    Description: "Concentrate, then spew forth a force of energy.",
+    Coins: {
+      ["I"]: {
+        BaseDamage: 10,
+        DamageRange: "10%-100%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.0,
+        CoinPower: 0,
+        Function: "[On Use] Lose 10 SP\n[On Hit] Inflict 3 Sinking and +3 Sinking Count\n[On Hit] At 30+ SP, spend 5 SP to activate Sinking Deluge on target",
+      }, 
+   },
+  },
+
+  /* TEMPERANCE */
+
+  "Analyze Weakness": {
+    Icon: "Skill-Icons/AnalyzeWeakness.png",
+    Attributes: ["Unclashable"],
+    Description: "Focus on an enemy to derive their weakness.",
+    Coins: {
+      ["I"]: {
+        BaseDamage: 1,
+        DamageRange: "1%-1%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.0,
+        CoinPower: 1,
+        Function: "[On Use] Inflict 2 Fragile for 10 seconds",
+      }, 
+   },
+  },
+
+   "Ace up the Sleeve": {
+    Icon: "Skill-Icons/AceUp.png",
+    Attributes: [],
+    Description: "Reveal your hidden ace, boosting your attacks temporarily before suffering a random effect.",
+    Coins: {
+      ["I"]: {
+        BaseDamage: 1,
+        DamageRange: "1%-1%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.0,
+        CoinPower: 0,
+        Function: "[On Use] Gain 10 Strength for 2 seconds\n[On Heads] Either gain 5 Feeble for 6 seconds or 2 Strength for 3 seconds afterwards\n[After Attack] Gain 20 Rupture and 2 Bind for 6 seconds",
+      }, 
+   },
+  },
+
+  "Dropkick": {
+    Icon: "Skill-Icons/Dropkick.png",
+    Attributes: [],
+    Description: "Crouch downwards for a dropkick.",
+    Coins: {
+      ["I"]: {
+        BaseDamage: 12,
+        DamageRange: "150%-200%",
+        StaggerMult: 1.0,
+        FlinchMult: 5.0,
+        CoinPower: 10,
+        Function: "[Before Hit] If target has Fragile, deals +20 damage\n[On Hit] If target has 2+ debuffs, reduce all cooldowns by 20%\n[On Hit] Inflict 1 Fragile for 5 seconds",
+      }, 
+   },
+  },
+
+  /* HASTE */
+
+  "Quick Attack": {
+    Icon: "Skill-Icons/QuickAttack.png",
+    Attributes: [],
+    Description: "Quickly send forwards a fast jab.",
+    Coins: {
+      ["I"]: {
+        BaseDamage: 10,
+        DamageRange: "50%-100%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.0,
+        CoinPower: 5,
+        Function: "[Before Hit] Deal +10% damage per Haste on self (max. 50%)\n[On Hit] Gain 1 Haste for 5 seconds",
+      }, 
+   },
+  },
+
+  "Outmaneuver": {
+    Icon: "Skill-Icons/Outmanevuer.png",
+    Attributes: ["Unclashable"],
+    Description: "Dodge backwards, then dash forwards for a kick.",
+    Coins: {
+      ["I"]: {
+        BaseDamage: 15,
+        DamageRange: "40%-80%",
+        StaggerMult: 1.4,
+        FlinchMult: 3.0,
+        CoinPower: 0,
+        Function: "[On Dodge] Gain 2 Haste for 7 seconds\n[On Hit] At 3 Haste or more, inflict 5 Feeble for 4 seconds\n\n[On Hit] At 4 Haste or more, reduce all cooldowns by 30%",
+      }, 
+   },
+  },
+
 }
 
 const Weapons = {
   "Rookie Sword": {
     Description: "A basic sword provided to new Fixers.",
+    Icon: "Weapons/RookieSword.png",
+    Grade: 9,
     BaseDamage: 10,
     Slots: 1,
     Skills: {
-      
-    }
-  }, 
+
+  "Preparation": {
+    Icon: "WeaponSkill-Icons/Grade9/Rookie-Sword/Preparation.png",
+    Attributes: ["Unclashable"],
+    Description: "Stand and ready your sword.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "40%-80%",
+        StaggerMult: 1.4,
+        FlinchMult: 3.0,
+        CoinPower: 0,
+        Function: "[On Use] Gain 10 Shield\n[On Heads] Gain 2 Protection\n[On Tails] Gain 1 Protection",
+      }, 
+   },
+  },
+
+  "Focused Strikes": {
+    Icon: "WeaponSkill-Icons/Grade9/Rookie-Sword/FocusedStrikes.png",
+    Attributes: [],
+    Description: "Commit three high damage slashes.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "60%-80%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.0,
+        CoinPower: 9,
+        Function: "",
+      }, 
+      ["II"]: {
+        DamageRange: "90%-120%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.5,
+        CoinPower: 12,
+        Function: "",
+      }, 
+      ["III"]: {
+        DamageRange: "130%-160%",
+        StaggerMult: 1.0,
+        FlinchMult: 2.0,
+        CoinPower: 15,
+        Function: "",
+      }, 
+   },
+  },
+
+  "Thrust": {
+    Icon: "WeaponSkill-Icons/Grade9/Rookie-Sword/Thrust.png",
+    Attributes: [],
+    Description: "Pierce forward with your sword.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "125%-60%",
+        StaggerMult: 1.0,
+        FlinchMult: 2.5,
+        CoinPower: 14,
+        Function: "[On Hit] Gain 1 Strength",
+      }, 
+   },
+  },
+
+  "Dodge and Strike": {
+    Icon: "WeaponSkill-Icons/Grade9/Rookie-Sword/Dodge-Strike.png",
+    Attributes: ["Unclashable"],
+    Description: "Dodge forwards, then dash forwards for a kick.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "40%-80%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.0,
+        CoinPower: 0,
+        Function: "[On Dodge] Deal +100% damage and 2x Stagger damage",
+      }, 
+   },
+  },
+
+  }
+}, 
+
   "Rat Dagger": {
     Description: "A serrated Dagger commonly found on Rats.",
+    Icon: "Weapons/RatDagger.png",
+    Grade: 9,
     BaseDamage: 8,
     Slots: 1,
     Skills: {
-      
+      "Skitter Away": {
+    Icon: "WeaponSkill-Icons/Grade9/Rat-Dagger/Skitter-Away.png",
+    Attributes: ["Unclashable"],
+    Description: "Swifty dodge backwards. Can be used during some instance of stun.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "40%-80%",
+        StaggerMult: 1.4,
+        FlinchMult: 3.0,
+        CoinPower: 0,
+        Function: "[On Use] Gain 1 Haste for 6 seconds\n[On Dodge] Gain 1 Haste for 6 seconds",
+      }, 
+   },
+  },
+
+  "Bite Off": {
+    Icon: "WeaponSkill-Icons/Grade9/Rat-Dagger/BiteOff.png",
+    Attributes: ["Unclashable", "Grab"],
+    Description: "Impale an enemy and rip out your dagger",
+    Coins: {
+      ["I"]: {
+        DamageRange: "100%-125%",
+        StaggerMult: 0.7,
+        FlinchMult: 1.0,
+        CoinPower: 0,
+        Function: "[On Hit] Inflict +1 Bleed Count",
+      }, 
+      ["II"]: {
+        DamageRange: "125%-150%",
+        StaggerMult: 0.7,
+        FlinchMult: 1.0,
+        CoinPower: 0,
+        Function: "[On Hit] Inflict 2 Bleed and +2 Bleed Count",
+      }, 
+   },
+  },
+
+  "Backstreets Dash": {
+    Icon: "WeaponSkill-Icons/Grade9/Rat-Dagger/Backstreet-Dash.png",
+    Attributes: [],
+    Description: "Dash forward in a lunging thrust.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "100%-125%",
+        StaggerMult: 2.0,
+        FlinchMult: 1.0,
+        CoinPower: 0,
+        Function: "[On Use] Deal +10% damage per Haste Count (max. 50%)\n[On Hit] Gain 1 Haste for 10 seconds and inflict 1 Bleed and +2 Bleed Count\n[Heads Hit] Gain 1 Haste for 10 seconds",
+      }, 
+   },
+  },
+
+  "Rat's Guide To Survive": {
+    Icon: "WeaponSkill-Icons/Grade9/Rat-Dagger/SurvivalGuide.png",
+    Attributes: [],
+    Description: "Points your dagger forwards",
+    Coins: {
+      ["I"]: {
+        DamageRange: "40%-80%",
+        StaggerMult: 1.4,
+        FlinchMult: 3.0,
+        CoinPower: 0,
+        Function: "[On Use] Gain Rat's Guide To Survival for 6 seconds",
+      }, 
+   },
+  },
     }
   }, 
   "Nailed Bat": {
-   Description: "A crude bat, plated with steel and spiked with nails.", 
+    Description: "A crude bat, plated with steel and spiked with nails.", 
+    Icon: "Weapons/NailedBat.png",
+    Grade: 9,
     BaseDamage: 12,
     Slots: 2,
     Skills: {
-      
+  "Smack": {
+    Icon: "WeaponSkill-Icons/Grade9/Nailed-Bat/Smack.png",
+    Attributes: [],
+    Description: "Swing your bat outwards twice.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "45%-90%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.0,
+        CoinPower: 8,
+        Function: "[On Hit] Inflict 1 Rupture",
+      }, 
+       ["II"]: {
+        DamageRange: "45%-90%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.0,
+        CoinPower: 11,
+        Function: "[On Hit] Inflict 1 Rupture\n[On Hit] If target has 3 Rupture or more, inflict 1 Paralyze and +1 Rupture Count",
+      }, 
+   },
+  },
+
+  "Beating": {
+    Icon: "WeaponSkill-Icons/Grade9/Nailed-Bat/Beating.png",
+    Attributes: [],
+    Description: "Smack your bat downwards. Land Heads to keep attacking.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "40%-80%",
+        StaggerMult: 1.2,
+        FlinchMult: 13.0,
+        CoinPower: 12,
+        Function: "[On Hit] Inflict 1 Rupture\n[Heads Hit] Reuse this coin (max. 2)",
+      }, 
+   },
+  },
+
+  "Relentless": {
+    Icon: "WeaponSkill-Icons/Grade9/Nailed-Bat/Relentless.png",
+    Attributes: [],
+    Description: "Perform an onslaught of bat-strikes forward.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "50%-85%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.0,
+        CoinPower: 11,
+        Function: "[Clash Win] Inflict +2 Rupture Count\n[Heads Hit] Deal +10% damage and inflict 2 Rupture ",
+      }, 
+      ["II"]: {
+        DamageRange: "50%-85%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.0,
+        CoinPower: 11,
+        Function: "[Clash Win] Inflict +2 Rupture Count\n[Heads Hit] Deal +10% damage and inflict 2 Rupture ",
+      }, 
+      ["III"]: {
+        DamageRange: "50%-85%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.0,
+        CoinPower: 11,
+        Function: "[Clash Win] Inflict +2 Rupture Count\n[Heads Hit] Deal +10% damage and inflict 2 Rupture ",
+      }, 
+      ["IV"]: {
+        DamageRange: "65%-115%",
+        StaggerMult: 1.5,
+        FlinchMult: 1.0,
+        CoinPower: 11,
+        Function: "[On Hit] If target has 5 Rupture or more, deal +25% damage",
+      }, 
+   },
+  },
+
+  "Armor Break": {
+    Icon: "WeaponSkill-Icons/Grade9/Nailed-Bat/Armor-Break.png",
+    Attributes: ["Power Counter"],
+    Description: "Initiate a counter stance, sending forwards a powerful shove on retaliation.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "100%-150%",
+        StaggerMult: 1.5,
+        FlinchMult: 1.0,
+        CoinPower: 0,
+        Function: "[On Hit] Inflict 1 Rupture and +2 Rupture Count",
+      }, 
+   },
+  },
     }
   }, 
   "Scrap shockrifle": {
     Description: "An electrically charged rifle fashioned out of scrap-metal.",
+    Icon: "Weapons/ScrapShockrifle.png",
+    Grade: 9,
     BaseDamage: 8,
     Slots: 2,
     Skills: {
-      
+  "Jump Start": {
+    Icon: "WeaponSkill-Icons/Grade9/Scrap-Shockrifle/JumpStart.png",
+    Attributes: [],
+    Description: "Shove you gun forward and rapidly tase your enemies.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "25%-50%",
+        StaggerMult: 0.3,
+        FlinchMult: 1.0,
+        CoinPower: 7,
+        Function: "[On Hit] Gain 2 Charge Count\n[Heads Hit] Gain 3 Charge Count",
+      }, 
+      ["II"]: {
+        DamageRange: "50%-90%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.0,
+        CoinPower: 9,
+        Function: "[Before Hit] At +10 Charge Count or more, deal +40% damage\n[On Hit] At +10 Charge Count or more, Inflict 1 Paralyze",
+      }, 
+   },
+  },
+
+  "Galvanize Them": {
+    Icon: "WeaponSkill-Icons/Grade9/Scrap-Shockrifle/GalvanizeThem.png",
+    Attributes: [],
+    Description: "Swing your rifle forwards, then follow up with a quick electric shock.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "60%-80%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.0,
+        CoinPower: 7,
+        Function: "[On Hit] Gain +7 Charge Count and 1 Paralyze\n[On Hit] Inflict 2 Bind for 10 seconds",
+      }, 
+      ["II"]: {
+        DamageRange: "80%-100%",
+        StaggerMult: 0.7,
+        FlinchMult: 1.0,
+        CoinPower: 11,
+        Function: "[On Hit] At +10 Charge Count or more, deal +25% damage\n[On Hit] Inflict 1 Paralyze",
+      }, 
+   },
+  },
+
+  "Bring It Down": {
+    Icon: "WeaponSkill-Icons/Grade9/Scrap-Shockrifle/BringItDown.png",
+    Attributes: [],
+    Description: "Fire forwards a powerful close ranged Blast",
+    Coins: {
+      ["I"]: {
+        DamageRange: "90%-175%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.0,
+        CoinPower: 14,
+        Function: "[Before Hit] Deal +10% damage for every +1 Charge Count on self (max. 200%)\n[On Use] Spend up to +15 Charge Count\n[On Use] If insufficient, lose 10% HP\n[On Hit] Deal +10% per 1 Paralyze on target (max. 50%)\n[On Hit] Inflict 2 Paralyze",
+      }, 
+   },
+  },
+
+  "Blast It": {
+    Icon: "WeaponSkill-Icons/Grade9/Scrap-Shockrifle/Blast-It.png",
+    Attributes: [],
+    Description: "Take Aim and fire an electric orb.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "80%-120%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.0,
+        CoinPower: 0,
+        Function: "[On Use] Spend +3 Charge Count\n[On Hit] Inflict 1 Paralyze\n[On Hit] If target has 2 Paralyze or more, gain +2 Charge Count",
+      }, 
+   },
+  },
     }
   }, 
   "Scrap chainsword": {
-   Description: "A chainsaw-greatsword hybrid made of scrap-metal.",
+    Description: "A chainsaw-greatsword hybrid made of scrap-metal.",
+    Icon: "Weapons/ScrapChainsword.png",
+    Grade: 9,
     BaseDamage: 13,
     Slots: 2,
     Skills: {
-      
+  "Rev and Chop": {
+    Icon: "WeaponSkill-Icons/Grade9/Scrap-Chainsword/RevChop.png",
+    Attributes: ["Multi-Hit"],
+    Description: "Rev up your chainsword and stab forwards, then follow-up with a retreating slash.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "55%-90%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.0,
+        CoinPower: 9,
+        Function: "[On Hit] Gain +4 Charge Count",
+      }, 
+      ["II"]: {
+        DamageRange: "55%-90%",
+        StaggerMult: 0.7,
+        FlinchMult: 1.0,
+        CoinPower: 12,
+        Function: "[On Hit] At +5 Tremor Count or more, inflict +2 Bleed Count",
+      },
+   },
+  },
+
+  "Visceral Slash": {
+    Icon: "WeaponSkill-Icons/Grade9/Scrap-Chainsword/VisceralSlash.png",
+    Attributes: ["Multi-Hit"],
+    Description: "Rev up your chainsword and preform a advancing wide slash.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "55%-90%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.1,
+        CoinPower: 14,
+        Function: "[On Hit] Reuse this Coin once\n[On Hit] Inflict +2 Bleed Count\n[On Hit] Gain +4 Tremor Count",
+      },
+   },
+  },
+
+  "Ground To Bits": {
+    Icon: "WeaponSkill-Icons/Grade9/Scrap-Chainsword/GroundBits.png",
+    Attributes: ["Unbreakable", "Multi-Hit"],
+    Description: "Rev up your chainsword and slash forwards.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "65%-110%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.1,
+        CoinPower: 14,
+        Function: "[On Hit] Spend +5 Tremor Count to reuse this Coin (max.2)\n[On Hit] Inflict 1 Bleed\n[On Hit] At +2 Tremor Count or more, inflict 1 Bleed",
+      }, 
+   },
+  },
+
+  "Turbo Amp": {
+    Icon: "WeaponSkill-Icons/Grade9/Scrap-Chainsword/TurboAmp.png",
+    Attributes: [],
+    Description: "Overclock your chainsword.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "65%-110%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.1,
+        CoinPower: 14,
+        Function: "[On Use] Gain 2 Haste for 10 seconds and 2 Strength for 10 seconds\n[On Use] At less than +10 Tremor Count, lose 10% HP and +5 Tremor Count",
+      }, 
+   },
+  },
+
+
     }
   },
   
 
-
-  "Flaming Bat": {
-   Description: "A chargeable bat that can be lit ablaze.",
+"Flaming Bat": {
+    Description: "A chargeable bat that can be lit ablaze.",
+    Icon: "Weapons/FlamingBat.png",
+    Grade: 8,
     BaseDamage: 11,
     Slots: 1,
     Skills: {
-      
+    "Eat my Flaming Bat": {
+    Icon: "WeaponSkill-Icons/Grade8/Flaming-Bat/EatFlameBat.png",
+    Attributes: [],
+    Description: "Heat up your bat and swing it forwards. Requires Charge.\nWith Ablaze Weaponry, perform a quicker variant of this skill.|",
+    Coins: {
+      ["I"]: {
+        DamageRange: "75%-100%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.4,
+        CoinPower: 9,
+        Function: "[On Use] Spend +2 Charge Count\n[Before Hit] if target has 5 Burn or more, deal +25% damage\n[On Hit] Inflict 2 Burn",
+      }, 
+   },
+
+  },
+   "Bringing the Heat": {
+    Icon: "WeaponSkill-Icons/Grade8/Flaming-Bat/BringHeat.png",
+    Attributes: [],
+    Description: "Violently spin your bat around you, then finish with a ground smash. With Ablaze Weaponry, perform a quicker variant of this skill and inflict 2 Burn on each Coin",
+    Coins: {
+      ["I"]: {
+        DamageRange: "50%-80%",
+        StaggerMult: 0.3,
+        FlinchMult: 0.5,
+        CoinPower: 10,
+        Function: "[On Hit] Gain +2 Charge Count",
+      }, 
+      ["II"]: {
+        DamageRange: "50%-80%",
+        StaggerMult: 0.3,
+        FlinchMult: 0.5,
+        CoinPower: 10,
+        Function: "[On Hit] Gain +2 Charge Count",
+      },
+      ["III"]: {
+        DamageRange: "80%-120%",
+        StaggerMult: 0.3,
+        FlinchMult: 0.5,
+        CoinPower: 13,
+        Function: "[Before Hit] If target has 10 Burn or more, deal +25% more damage and inflict +2 Burn Count\n[On Hit] Gain +2 Charge Count",
+      },
+   },
+  },
+
+   "Fiery Homerun": {
+    Icon: "WeaponSkill-Icons/Grade8/Flaming-Bat/Homerun.png",
+    Attributes: [],
+    Description: "Charge up your bat, then swing outwards in a fiery blaze. The longer you charge, the stronger the effects. Requires Charge.\nSpend up to +5 Charge Count for every 0.3s charging. Having Ablaze Weaponry counts as spending one instance of +5 Charge Count",
+    Coins: {
+      ["I"]: {
+        DamageRange: "100%-150%",
+        StaggerMult: 1.0,
+        FlinchMult: 3.0,
+        CoinPower: 15,
+        Function: "[On Use] If at least +15 Charge Count was spent, convert this Coin into an Unbreakable Coin\n[Before Hit] Deal +5% damage for every +1 Charge Count spent (max. 100%)\n[Before Hit] Deal +3.3% damage for every 1 Burn on the target (max. 99%)\n[On Hit] Inflict 5 Burn for every +5 Charge Count spent (min. 5, max. 20)\n[After Attack] Remove all Ablaze Weaponry(s) on this unit",
+      }, 
+   },
+  },
+
+   "Set Fire": {
+    Icon: "WeaponSkill-Icons/Grade8/Flaming-Bat/SetFire.png",
+    Attributes: [],
+    Description: "Ignite your bat, burning yourself in the process. Requires 5 Charge.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "0%-0%",
+        StaggerMult: 0,
+        FlinchMult: 0,
+        CoinPower: 0,
+        Function: "[On Use] Spend +5 Charge Count\n[On Use] Gain 1 Ablaze Weaponry for 20 seconds\n[On Use] Gain Burn equal to 10% of max HP",
+      }, 
+   },
+  },
     }
   }, 
   "Gauntlets": {
-   Description: "A pair of sturdy steel gauntlets.",
+    Description: "A pair of sturdy steel gauntlets.",
+    Icon: "Weapons/Gauntlet.png",
+    Grade: 8,
     BaseDamage: 9,
     Slots: 1,
     Skills: {
-      
-    }
-  }, 
-  "Leather cestuses": {
-   Description: "Two leather gloves with silver accents and emblems.",
-    BaseDamage: 10,
-    Slots: 2,
-    Skills: {
-      
-    }
-  }, 
-  "Mace & Shield": {
-    Description: "A blunt mace paired with a circular shield.",
-    BaseDamage: 10,
-    Slots: 2,
-    Skills: {
-      
-    }
-  }, 
-  "Blunt Blade": {
-    Description: "A short blunt blade that’s dark as the night.",
-    BaseDamage: 11,
-    Slots: 1,
-    Skills: {
-      
-    }
-  },
-  "Chef's Knife": {
-    Description: "A bloodied kitchen knife ready for slicing.",
-    BaseDamage: 11,
-    Slots: 2,
-    Skills: {
-      
-    }
-  }, 
-  "Stray Dog's Style": {
-    Description: "Dark wraps accented with spiked colors.",
-    BaseDamage: 10,
-    Slots: 2,
-    Skills: {
-      
-    }
-  }, 
-   "Karambit": {
-    Description: "A curved dagger with a ring pommel that allows for dextrous movements.",
-    BaseDamage: 10,
-    Slots: 1,
-    Skills: {
-      
+       "One Two": {
+        Icon: "WeaponSkill-Icons/Grade8/Gauntlets/OneTwo.png",
+        Attributes: [],
+        Description: "Quickly strike twice.",
+        Coins: {
+          ["I"]: {
+            DamageRange: "60%-90%",
+            StaggerMult: 0.8,
+            FlinchMult: 1.0,
+            CoinPower: 8,
+            Function: "[On Hit] Inflict +1 Tremor Count",
+          }, 
+          ["II"]: {
+            DamageRange: "80%-120%",
+            StaggerMult: 0.8,
+            FlinchMult: 1.0,
+            CoinPower: 11,
+            Function: "[On Hit] Inflict 2 Tremor\n[Heads Hit] Inflict +1 Tremor Count",
+          },
+      },
+    },
+
+    "Smashing Fist": {
+      Icon: "WeaponSkill-Icons/Grade8/Gauntlets/SmashingFist.png",
+      Attributes: [],
+      Description: "Send a powerful straight forwards.",
+      Coins: {
+        ["I"]: {
+          DamageRange: "125%-150%",
+          StaggerMult: 0.5,
+          FlinchMult: 5.0,
+          CoinPower: 12,
+          Function: "[On Hit] Inflict 5 Tremor\n[On Hit] Tremor Burst",
+        },
+    },
+    },
+
+    "Consecutive Strikes": {
+      Icon: "WeaponSkill-Icons/Grade8/Gauntlets/Strikes.png",
+      Attributes: [],
+      Description: "Perform a barrage of punches before finishing with an upper.",
+      Coins: {
+        ["I"]: {
+          DamageRange: "70%-90%",
+          StaggerMult: 0.5,
+          FlinchMult: 1.1,
+          CoinPower: 9,
+          Function: "[Heads Hit] Inflict 1 Tremor",
+        },
+        ["II"]: {
+          DamageRange: "70%-90%",
+          StaggerMult: 0.5,
+          FlinchMult: 1.1,
+          CoinPower: 9,
+          Function: "[Heads Hit] Inflict 1 Tremor",
+        },
+        ["III"]: {
+          DamageRange: "70%-90%",
+          StaggerMult: 0.5,
+          FlinchMult: 1.1,
+          CoinPower: 9,
+          Function: "[Heads Hit] Inflict 1 Tremor",
+        },
+        ["IV"]: {
+          DamageRange: "100%-125%",
+          StaggerMult: 0.7,
+          FlinchMult: 1.0,
+          CoinPower: 13,
+          Function: "[On Hit] Inflict +2 Tremor Count",
+        },
+    },
+    },
+
+    "Dauntless": {
+      Icon: "WeaponSkill-Icons/Grade8/Gauntlets/Dauntless.png",
+      Attributes: [],
+      Description: "Initiate a block stance, shoving the enemy on retaliation.",
+      Coins: {
+        ["I"]: {
+          DamageRange: "0%-0%",
+          StaggerMult: 0.0,
+          FlinchMult: 1.0,
+          CoinPower: 9,
+          Function: "[Clash Win] Tremor Burst\n[On Hit] Inflict 1 Tremor and +1 Tremor Count",
+        },
+      },
+    },
     }
   }, 
 
+
+  "Leather cestuses": {
+    Description: "Two leather gloves with silver accents and emblems.",
+    Icon: "Weapons/LeatherCestuses.png",
+    Grade: 8,
+    BaseDamage: 10,
+    Slots: 2,
+    Skills: {
+      "Fight Spirit": {
+      Icon: "WeaponSkill-Icons/Grade8/Leather-Cestuses/FightSpirit.png",
+      Attributes: ["Passive"],
+      Description: "Your combative skills invokes morale into yourself and your teammates.",
+      Coins: {
+        ["I"]: {
+          DamageRange: "0%-0%",
+          StaggerMult: 0.0,
+          FlinchMult: 0.0,
+          CoinPower: 0,
+          Function: "[Passive] Gain Morale, if not present, when equipping Leather Cestuses.",
+        },
+      },
+    },
+      "Commandeering": {
+      Icon: "WeaponSkill-Icons/Grade8/Leather-Cestuses/Commandering.png",
+      Attributes: [],
+      Description: "Perform a quick gut punch.",
+      Coins: {
+        ["I"]: {
+          DamageRange: "80%-90%",
+          StaggerMult: 1.0,
+          FlinchMult: 2.0,
+          CoinPower: 7,
+          Function: "[On Use] Gain 10 Aggro\n[On Hit] Inflict 3 Sinking\n[On Hit] If this unit has Morale Boost, spend 25 Morale Boost to gain and apply 2 Protection to allies",
+        },
+      },
+    },
+
+   "Flicker": {
+    Icon: "WeaponSkill-Icons/Grade8/Leather-Cestuses/Flicker.png",
+    Attributes: ["Unclashable"],
+    Description: "Quickly dodge backwards, then perform a flying knee forwards.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "100%-110%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.5,
+        CoinPower: 0,
+        Function: "[On Dodge] Gain 25 Morale and deal +50% damage\n[On Hit] Inflict 3 Sinking\n[On Hit] If this unit has Morale Boost, spend 25 Morale Boost to gain and apply 2 Strength for 10 seconds to allies",
+      },
+    },
+  },
+
+   "You're Too Slow": {
+    Icon: "WeaponSkill-Icons/Grade8/Leather-Cestuses/TooSlow.png",
+    Attributes: ["Unclashable"],
+    Description: "Dodge forwards and perform two quick strikes. Dodge backwards, then finish with a powerful forward punch.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "65%-75%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.3,
+        CoinPower: 0,
+        Function: "[On Dodge] Gain 15 Morale and deal +25% damage on Coin I & Coin II\n[On Hit] Inflict +1 Sinking Count",
+      },
+      ["II"]: {
+        DamageRange: "65%-75%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.3,
+        CoinPower: 0,
+        Function: "[On Hit] Inflict +1 Sinking Count",
+      },
+      ["III"]: {
+        DamageRange: "80%-90%",
+        StaggerMult: 1.5,
+        FlinchMult: 2.0,
+        CoinPower: 0,
+        Function: "[On Dodge] Gain 35 Morale and deal +25% damage\n[On Hit] Inflict +2 Sinking Count\n[On Hit] If this unit has Morale Boost, spend 25 Morale Boost to inflict 2 Fragile for 10 seconds",
+      },
+    },
+  },
+
+   "Hunch": {
+    Icon: "WeaponSkill-Icons/Grade8/Leather-Cestuses/Hunch.png",
+    Attributes: [],
+    Description: "Dodge forwards while weaving. Can be cancelled into other abilities.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "0%-0%",
+        StaggerMult: 0,
+        FlinchMult: 0,
+        CoinPower: 0,
+        Function: "[On Dodge] Gain 10 Morale\n[On Dodge] If this unit has Morale Boost, spend 15 Morale Boost to gain 2 Haste for 10 seconds",
+      },
+    },
+  },
+    }
+  }, 
+
+
+  "Mace & Shield": {
+    Description: "A blunt mace paired with a circular shield.",
+    Icon: "Weapons/MaceShield.png",
+    Grade: 8,
+    BaseDamage: 10,
+    Slots: 2,
+    Skills: {
+"Adept Guard": {
+    Icon: "WeaponSkill-Icons/Grade8/Mace-Shield/AdeptGuard.png",
+    Attributes: [],
+    Description: "With your highly honed guarding skills, you stand ready for any attack.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "0%-0%",
+        StaggerMult: 0.0,
+        FlinchMult: 0.0,
+        CoinPower: 0,
+        Function: "[Passive] The startup of Guard (F) is replaced with a [Power Guard] that doesn't affect Sanity on clash (2s CD)",
+      },
+    },
+  },
+
+       "Smash": {
+    Icon: "WeaponSkill-Icons/Grade8/Mace-Shield/Smash.png",
+    Attributes: [],
+    Description: "Swing your mace outwards twice.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "50%-100%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.8,
+        CoinPower: 9,
+        Function: "[On Use] Gain 10 Aggro\n[Clash Win] Inflict 5 Defense Down for 10 seconds\n[On Hit] Inflict 1 Paralyze and 2 Tremor",
+      },
+      ["II"]: {
+        DamageRange: "50%-100%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.8,
+        CoinPower: 9,
+        Function: "[Clash Win] Inflict 5 Defense Down for 10 seconds\n[On Hit] Inflict 1 Paralyze and 2 Tremor",
+      },
+    },
+  },
+
+   "Shield Bash": {
+    Icon: "WeaponSkill-Icons/Grade8/Mace-Shield/ShieldBash.png",
+    Attributes: ["Power Guard"],
+    Description: "Initiate a block stance, shoving your shield forwards on retaliation. Has a short clash window with short endlag.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "50%-100%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.0,
+        CoinPower: 15,
+        Function: "[On Use] Gain 10 Aggro\n[Clash Win] Tremor Burst\n[Clash Win] Inflict +1 Tremor Count\n[Clash Win] Apply and gain 5 Defense Up for 10 seconds and 2 Protection to allies",
+      },
+    },
+  },
+
+   "Hard Basher": {
+    Icon: "WeaponSkill-Icons/Grade8/Mace-Shield/HardBasher.png",
+    Attributes: ["Unbreakable"],
+    Description: "Perform a two-hit shield combo, finishing with a mace swing.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "50%-100%",
+        StaggerMult: 0.7,
+        FlinchMult: 1.8,
+        CoinPower: 10,
+        Function: "[On Use] Gain 10 Aggro\n[Clash Win] Inflict 3 Tremor\n[On Hit] Inflict +1 Tremor Count",
+      },
+      ["II"]: {
+        DamageRange: "50%-100%",
+        StaggerMult: 0.7,
+        FlinchMult: 1.8,
+        CoinPower: 10,
+        Function: "[Clash Win] Inflict 3 Tremor\n[On Hit] Inflict +1 Tremor Count",
+      },
+      ["III"]: {
+        DamageRange: "75%-125%",
+        StaggerMult: 1.3,
+        FlinchMult: 1.5,
+        CoinPower: 13,
+        Function: "[Clash Win] Inflict 3 Tremor\n[On Hit] Tremor Burst",
+      },
+    },
+  },
+
+   "Rally": {
+    Icon: "WeaponSkill-Icons/Grade8/Mace-Shield/Rally.png",
+    Attributes: [],
+    Description: "Empower yourself and your teammates with a call to arms.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "0%-0%",
+        StaggerMult: 0,
+        FlinchMult: 0,
+        CoinPower: 0,
+        Function: "[On Use] Gain and apply 10 Shield and 5 Damage Up for 10 seconds to allies\n[On Heads] Heal 5 SP to self and allies",
+      },
+    },
+  },
+    }
+  }, 
+
+
+  "Blunt Blade": {
+    Description: "A short blunt blade that’s dark as the night.",
+    Icon: "Weapons/BluntBlade.png",
+    Grade: 8,
+    BaseDamage: 11,
+    Slots: 1,
+    Skills: {
+
+       "Handling Work": {
+      Icon: "WeaponSkill-Icons/Grade8/Blunt-Blade/HandlingWork.png",
+      Attributes: [],
+      Description: "Retreat with a slice, then follow up with a dashing slash.",
+      Coins: {
+        ["I"]: {
+          DamageRange: "33%-66%",
+          StaggerMult: 0.8,
+          FlinchMult: 1.8,
+          CoinPower: 7,
+          Function: "[On Use] At 5 Poise or more, this skill deal +50% damage\n[Clash Win] Gain 2 Poise\n[On Hit] Gain +1 Poise Count",
+        },
+        ["II"]: {
+          DamageRange: "80%-100%",
+          StaggerMult: 1.2,
+          FlinchMult: 1.8,
+          CoinPower: 8,
+          Function: "[On Hit] Gain +1 Poise Count",
+        },
+      },
+    },
+
+      "Nonstop Assault": {
+      Icon: "WeaponSkill-Icons/Grade8/Blunt-Blade/NonstopAssault.png",
+      Attributes: [],
+      Description: "Quickly kick forwards, then perform three wide slashes.",
+      Coins: {
+        ["I"]: {
+          DamageRange: "10%-25%",
+          StaggerMult: 0.5,
+          FlinchMult: 1.5,
+          CoinPower: 10,
+          Function: "[On Use] At 7 Poise or more, this skill deals +50% damage\n[Clash Win] Gain +4 Poise Count\n[On Hit] Gain 2 Poise",
+        },
+        ["II"]: {
+          DamageRange: "50%-60%",
+          StaggerMult: 0.7,
+          FlinchMult: 1.5,
+          CoinPower: 12,
+          Function: "[On Hit] Gain 2 Poise",
+        },
+        ["III"]: {
+          DamageRange: "50%-60%",
+          StaggerMult: 0.7,
+          FlinchMult: 1.5,
+          CoinPower: 12,
+          Function: "[On Hit] Gain 2 Poise",
+        },
+        ["IV"]: {
+          DamageRange: "80%-100%",
+          StaggerMult: 1.2,
+          FlinchMult: 2.0,
+          CoinPower: 15,
+          Function: "[Clash Win] Gain +4 Poise Count\n[Before Crit] Deal +50% damage\n[On Crit] Gain 1 Bolstered for 7 seconds",
+        },
+      },
+    },
+
+    "Silent Night": {
+      Icon: "WeaponSkill-Icons/Grade8/Blunt-Blade/SilentNight.png",
+      Attributes: ["Unclashable"],
+      Description: "Dodge backwards, then rush forwards for a dashing slash.",
+      Coins: {
+        ["I"]: {
+          DamageRange: "80%-110%",
+          StaggerMult: 1.5,
+          FlinchMult: 1.3,
+          CoinPower: 0,
+          Function: "[On Dodge] Gain 5 Poise and deal +30% damage\n[Before Hit] At 7 Poise or more, deal +100% damage\n[Before Crit] Deal +70% damage\n[On Crit] Inflict 2 Fragile for 7 seconds",
+        },
+      },
+    },
+
+    "Gather Intel": {
+      Icon: "WeaponSkill-Icons/Grade8/Blunt-Blade/GatherIntel.png",
+      Attributes: ["Unclashable"],
+      Description: "Dodge backwards, then rush forwards for a dashing slash.",
+      Coins: {
+        ["I"]: {
+          DamageRange: "80%-110%",
+          StaggerMult: 1.5,
+          FlinchMult: 1.3,
+          CoinPower: 0,
+          Function: "[On Dodge] Gain 5 Poise and deal +30% damage\n[Before Hit] At 7 Poise or more, deal +100% damage\n[Before Crit] Deal +70% damage\n[On Crit] Inflict 2 Fragile for 7 seconds",
+        },
+      },
+    }
+  },
+  },
+  "Chef's Knife": {
+    Description: "A bloodied kitchen knife ready for slicing.",
+    Icon: "Weapons/ChefKnife.png",
+    Grade: 8,
+    BaseDamage: 11,
+    Slots: 2,
+    Skills: {
+     "Prep Cooking": {
+    Icon: "WeaponSkill-Icons/Grade8/Chef-Knife/PrepCooking.png",
+    Attributes: [],
+    Description: "Jam your knife forwards, then twist it.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "40%-60%",
+        StaggerMult: 0.8,
+        FlinchMult: 1.5,
+        CoinPower: 8,
+        Function: "[On Hit] Inflict +1 Bleed Count",
+      },
+      ["II"]: {
+        DamageRange: "70%-90%",
+        StaggerMult: 0.8,
+        FlinchMult: 1.6,
+        CoinPower: 9,
+        Function: "[On Hit] Inflict 1 Feeble for 15 seconds",
+      },
+    },
+  },
+
+   "Carve Out Offals": {
+    Icon: "WeaponSkill-Icons/Grade8/Chef-Knife/CarveOutfalls.png",
+    Attributes: [],
+    Description: "Stab forwards, then wind up for a double stab.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "40%-60%",
+        StaggerMult: 0.8,
+        FlinchMult: 1.2,
+        CoinPower: 10,
+        Function: "[On Hit] Inflict 3 Bleed",
+      },
+      ["II"]: {
+        DamageRange: "40%-80%",
+        StaggerMult: 0.8,
+        FlinchMult: 1.5,
+        CoinPower: 11,
+        Function: "[Heads Hit] Inflict +1 Bleed Count",
+      },
+      ["III"]: {
+        DamageRange: "50%-90%",
+        StaggerMult: 0.8,
+        FlinchMult: 1.7,
+        CoinPower: 12,
+        Function: "[On Hit] Inflict 1 Bind for 15 seconds",
+      },
+    },
+  },
+
+   "I Can Cook Anything": {
+    Icon: "WeaponSkill-Icons/Grade8/Chef-Knife/CookAnything.png",
+    Attributes: [],
+    Description: "Perform a paralyzing slash, then a violent gut stab. Apply enough debuffs to keep attacking.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "30%-40%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.5,
+        CoinPower: 12,
+        Function: "[On Hit] Inflict 2 Paralyze",
+      },
+      ["II"]: {
+        DamageRange: "70%-80%",
+        StaggerMult: 0.8,
+        FlinchMult: 1.8,
+        CoinPower: 14,
+        Function: "[Before Hit] Deal +20% damage per debuff on target (max. 60%)\n[On Hit] Next Coins deals +10% damage\n[On Hit] If target has 4+ debuffs, reuse this Coin (max. 2)",
+      },
+    },
+  },
+
+   "Savour The Flavour": {
+    Icon: "WeaponSkill-Icons/Grade8/Chef-Knife/SavourFlavour.png",
+    Attributes: ["Unclashable"],
+    Description: "Raise your knife and reveal a sinister smile, striking fear into nearby enemies.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "1%-1%",
+        StaggerMult: 0.0,
+        FlinchMult: 1.0,
+        CoinPower: 0,
+        Function: "[On Hit] If target has 4+ debuffs, gain 5 Healing for 5 seconds\n[On Hit] Inflict 1 Appetite for 20 seconds",
+      },
+    },
+  },
+    }
+  }, 
+  
+  "Stray Dog's Style": {
+    Description: "Dark wraps accented with spiked colors.",
+    Icon: "Weapons/DogStyle.png",
+    Grade: 8,
+    BaseDamage: 10,
+    Slots: 2,
+    Skills: {
+        "Right Hook": {
+    Icon: "WeaponSkill-Icons/Grade8/Stray-Style/RightHook.png",
+    Attributes: [],
+    Description: "Perform a quick right hook, then dodge backwards.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "40%-80%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.0,
+        CoinPower: 6,
+        Function: "[On Dodge] Gain 2 Poise\n[On Hit] Heal 5 SP\n[On Hit] Inflict 4 Tremor and gain +3 Poise Count\n[Heads Hit] Deal +50% damage and inflict 1 Paralyze",
+      },
+    },
+  },
+
+   "Crusher": {
+    Icon: "WeaponSkill-Icons/Grade8/Stray-Style/Crusher.png",
+    Attributes: [],
+    Description: "Stomp the ground, then crush it with your fist.\nAt 30+ SP, Clash Power +1 on Coin I & Coin II",
+    Coins: {
+      ["I"]: {
+        DamageRange: "30%-90%",
+        StaggerMult: 0.8,
+        FlinchMult: 1.8,
+        CoinPower: 9,
+        Function: "[Clash Win] Gain 2 Poise\n[On Hit] Inflict 3 Tremor and +1 Tremor Count and gain 2 Poise",
+      },
+      ["II"]: {
+        DamageRange: "50%-120%",
+        StaggerMult: 0.7,
+        FlinchMult: 2.0,
+        CoinPower: 11,
+        Function: "[On Hit] Tremor Burst\n[Heads Hit] Inflict +1 Tremor Count",
+      },
+    },
+  },
+
+   "Destructive Blow": {
+    Icon: "WeaponSkill-Icons/Grade8/Stray-Style/DestructiveBlow.png",
+    Attributes: [],
+    Description: "Wind up your arm, then unleash a powerful punch forwards.\nAt 30+ SP, Clash Power +2",
+    Coins: {
+      ["I"]: {
+        DamageRange: "40%-150%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.0,
+        CoinPower: 12,
+        Function: "[Before Crit] Inflict 8 Tremor and +1 Tremor Count\n[On Hit] Tremor Burst\n[On Crit] Afterwards, replace this skill with 'Ultra Powerful Destructive Blow'",
+      },
+    },
+  },
+
+   "Shocking Upper": {
+    Icon: "WeaponSkill-Icons/Grade8/Stray-Style/ShockingUpper.png",
+    Attributes: [],
+    Description: "Quickly throw an uppercut forwards.\nAt 30+ SP, Clash Power +1",
+    Coins: {
+      ["I"]: {
+        DamageRange: "30%-110%",
+        StaggerMult: 0.7,
+        FlinchMult: 1.0,
+        CoinPower: 7,
+        Function: "[Clash Win] Inflict 3 Tremor\n[On Hit] Inflict 3 Tremor and gain 1 Poise and +1 Poise Count\n[Heads Hit] Inflict 2 Feeble for 2 seconds",
+      },
+    },
+  },
+},
+  },
+
+
+   "Karambit": {
+    Description: "A curved dagger with a ring pommel that allows for dextrous movements.",
+    Icon: "Weapons/Karambit.png",
+    Grade: 8,
+    BaseDamage: 10,
+    Slots: 1,
+    Skills: {
+       "Swipe": {
+    Icon: "WeaponSkill-Icons/Grade8/Karambit/Swipe.png",
+    Attributes: [],
+    Description: "Swipe forward with the dagger.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "25%-100%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.3,
+        CoinPower: 7,
+        Function: "[On Hit] Inflict 2 Bleed\n[Heads Hit] Reduce cooldown of 'Mutilate' by 10%\n[Heads Hit] Inflict 2 Bleed\n[Heads Hit] Reuse this Coin (max. 1)",
+      },
+    },
+  },
+
+   "Shank": {
+    Icon: "WeaponSkill-Icons/Grade8/Karambit/Shank.png",
+    Attributes: [],
+    Description: "Perform two slices into a thrust.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "35%-80%",
+        StaggerMult: 1.5,
+        FlinchMult: 1.3,
+        CoinPower: 9,
+        Function: "[Heads Hit] Reduce cooldown of 'Mutilate' by 10%",
+      },
+      ["II"]: {
+        DamageRange: "35%-80%",
+        StaggerMult: 1.5,
+        FlinchMult: 1.3,
+        CoinPower: 12,
+        Function: "[Heads Hit] Reduce cooldown of 'Mutilate' by 10%",
+      },
+      ["III"]: {
+        DamageRange: "50%-110%",
+        StaggerMult: 2.2,
+        FlinchMult: 2.2,
+        CoinPower: 15,
+        Function: "[On Hit] If target has <50% HP, refund cooldown of 'Shank' by 50%\n[Heads Hit] Inflict 3 Rupture",
+      },
+    },
+  },
+
+   "Mutilate": {
+    Icon: "WeaponSkill-Icons/Grade8/Karambit/Mutilate.png",
+    Attributes: ["Unaffected by Sanity", "Multi-Hit"],
+    Description: "Dash forward, slicing up anyone caught in the dash.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "30%-100%",
+        StaggerMult: 1.5,
+        FlinchMult: 15.0,
+        CoinPower: 5,
+        Function: "[On Use] Lose 5 SP (cannot Panic)\n[On Heads] +25 Clash Power\n[On Miss] Cancel this skill\n[Heads Hit] Inflict 2 Rupture and +1 Rupture Count\n[Heads Hit] Coin II deals +75% damage",
+      },
+      ["II"]: {
+        DamageRange: "50%-150%",
+        StaggerMult: 1.4,
+        FlinchMult: 15.0,
+        CoinPower: 0,
+        Function: "[Heads Hit] Deal +75% damage\n[On Hit] If target has <50% HP, refund cooldown of 'Mutilate' by 25%\n[On Kill] Refund cooldown of 'Mutilate' by 100%",
+      },
+    },
+  },
+
+   "Feeling Lucky": {
+    Icon: "WeaponSkill-Icons/Grade8/Karambit/Lucky.png",
+    Attributes: [],
+    Description: "Dash backwards, evading attacks.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "0%-0%",
+        StaggerMult: 0,
+        FlinchMult: 0,
+        CoinPower: 0,
+        Function: "[Dodge Fail] Lose 10 SP\n[On Dodge] Gain 10 SP and enhance to 'Lucky Strike'\nIf this unit has 1 Wishpower or more, gain 1 Wishpower",
+      },
+    },
+  },
+    }
+  }, 
 
 
   "Serrated Machete": {
     Description: "A hefty machete stained with blood and lined with jagged teeth.",
+    Icon: "Weapons/SerratedMachete.png",
+    Grade: 7,
     BaseDamage: 12,
     Slots: 2,
     Skills: {
-      
+   "Bloodlust": {
+    Icon: "WeaponSkill-Icons/Grade7/Serrated-Machete/Bloodlust.png",
+    Attributes: [],
+    Description: "Hack. Chop. Cleave. Reduce them all to piles of meat that only you can enjoy.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "0%-0%",
+        StaggerMult: 0,
+        FlinchMult: 0,
+        CoinPower: 0,
+        Function: "Job Start: Gain +1 Bloodlust Count",
+      },
+      ["II"]: {
+        DamageRange: "0%-0%",
+        StaggerMult: 0,
+        FlinchMult: 0,
+        CoinPower: 0,
+        Function: "When Staggered, lose all Bloodlust and revert all enhanced skills",
+      },
+      ["III"]: {
+        DamageRange: "0%-0%",
+        StaggerMult: 0,
+        FlinchMult: 0,
+        CoinPower: 0,
+        Function: "With Indulgence Resonance - Job Start: Gain 5 Bloodlust",
+      },
+    },
+  },
+       "Hack and Chop": {
+    Icon: "WeaponSkill-Icons/Grade7/Serrated-Machete/HackChop.png",
+    Attributes: [],
+    Description: "Hack forwards twice with your machete.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "60%-100%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.1,
+        CoinPower: 9,
+        Function: "[Clash Win] Gain 1 Bloodlust\n[On Hit] Inflict 3 Bleed",
+      },
+      ["II"]: {
+        DamageRange: "70%-110%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.5,
+        CoinPower: 11,
+        Function: "",
+      },
+    },
+  },
+
+   "Lethal Pursuit": {
+    Icon: "WeaponSkill-Icons/Grade7/Serrated-Machete/Pursuit.png",
+    Attributes: [],
+    Description: "Kick forwards, then propel yourself forwards while spinning your machete around you.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "50%-100%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.1,
+        CoinPower: 9,
+        Function: "[Clash Win] Gain 1 Bloodlust\n[On Hit] Inflict 2 Bind for 7 seconds",
+      },
+      ["II"]: {
+        DamageRange: "110%-140%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.5,
+        CoinPower: 14,
+        Function: "[On Hit] Inflict 3 Bleed",
+      },
+    },
+  },
+
+   "Behead": {
+    Icon: "WeaponSkill-Icons/Grade7/Serrated-Machete/Behead.png",
+    Attributes: ["Unbreakable"],
+    Description: "Quickly slice forwards twice, then wind up a lunging slash.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "60%-70%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.1,
+        CoinPower: 12,
+        Function: "[Clash Win] Gain 2 Bloodlust\n[On Hit] Inflict 2 Bleed",
+      },
+      ["II"]: {
+        DamageRange: "60%-70%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.1,
+        CoinPower: 12,
+        Function: "[Clash Win] Gain 2 Bloodlust\n[On Hit] Inflict 2 Bleed",
+      },
+      ["III"]: {
+        DamageRange: "100%-150%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.5,
+        CoinPower: 15,
+        Function: "[Unbreakable]\n[On Hit] If target has <50% HP, gain 1 Bloodlust\n[On Hit] [Knockdown]",
+      },
+    },
+  },
+
+   "Rend": {
+    Icon: "WeaponSkill-Icons/Grade7/Serrated-Machete/Rend.png",
+    Attributes: [],
+    Description: "Stab forwards, then slash outwards.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "80%-100%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.1,
+        CoinPower: 12,
+        Function: "[Clash Win] Gain 2 Bloodlust\n[On Hit] Inflict +1 Bleed Count",
+      },
+      ["II"]: {
+        DamageRange: "90%-110%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.5,
+        CoinPower: 13,
+        Function: "[On Hit] Inflict 3 Bleed",
+      },
+    },
+  },
     }
-  }, 
+  },
+
   "Moonblade & Dagger": {
     Description: "A lowly Relic that refuses your will; paired with a meager dagger.",
+    Icon: "Weapons/MoonbladeNDagger.png",
+    Grade: 7,
     BaseDamage: 12,
     Slots: 2,
     Skills: {
-      
+      "Blood Light": {
+    Icon: "WeaponSkill-Icons/Grade7/Moonblade-Dagger/BloodyLight.png",
+    Attributes: ["Passive"],
+    Description: "Silently tears are running down against my will..",
+    Coins: {
+      ["I"]: {
+        DamageRange: "0%-0%",
+        StaggerMult: 0.0,
+        FlinchMult: 0.0,
+        CoinPower: 0,
+        Function: "Job Start: Gain +1 Bloody Light Count",
+      }, 
+      ["II"]: {
+        DamageRange: "0%-0%",
+        StaggerMult: 0.0,
+        FlinchMult: 0.0,
+        CoinPower: 0,
+        Function: "With Envy Resonance - Job Start: Gain 5 Bloody Light",
+      },
+      ["III"]: {
+        DamageRange: "0%-0%",
+        StaggerMult: 0.0,
+        FlinchMult: 0.0,
+        CoinPower: 0,
+        Function: "When gaining Charge, gain half of it as Bloody Light",
+      },
+   },
+  },
+
+  "Moonlit Cull": {
+    Icon: "WeaponSkill-Icons/Grade7/Moonblade-Dagger/MoonlitCull.png",
+    Attributes: [],
+    Description: "Swing upwards. Continue to dance with sufficient conditions.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "50%-90%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.1,
+        CoinPower: 9,
+        Function: "[On Use] Spend up to +4 Moonflux Count (once per skill)\n[Before Hit] At 20+ SP, deal +40% damage\n[On Hit] Gain +3 Moonflux Count\n[On Hit] Inflict 1 Rupture\n[After Attack] If +4 Moonflux Count was spent, reuse this Coin once and heal 5 SP\n[After Attack] At 5 Bloody Light or more, reuse this Coin once and gain 1 Syzygy",
+      }, 
+   },
+  },
+
+  "Scar the Moon": {
+    Icon: "WeaponSkill-Icons/Grade7/Moonblade-Dagger/ScarMoon.png",
+    Attributes: [],
+    Description: "Slam downwards once, then send forwards a straight of moonlight.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "70%-80%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.5,
+        CoinPower: 11,
+        Function: "[On Use] Spend up to +5 Moonflux Count\n[On Use] If +5 Moonflux Count was spent, heal 5 SP\n[Before Hit] At 20+ SP, deal +40% damage\nOn Hit] Gain +4 Moonflux Count\n[On Hit] Inflict 1 Rupture",
+      }, 
+      ["II"]: {
+        DamageRange: "70%-130%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.5,
+        CoinPower: 12,
+        Function: "[Before Hit] At 20+ SP, deal +40% damage\n[On Hit] Inflict 1 Rupture and 1 Bleed\n[After Attack] At 10 Bloody Light or more, reuse this Coin once and gain 1 Syzygy",
+      }, 
+   },
+  },
+
+  "Dark Cascade": {
+    Icon: "WeaponSkill-Icons/Grade7/Moonblade-Dagger/Cascade.png",
+    Attributes: ["Multi-Hit"],
+    Description: "Preform a flurry of dagger slashes, then finish a dual slash.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "25%-55%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.0,
+        CoinPower: 7,
+        Function: "[On Hit] Inflict 2 Bleed",
+      }, 
+      ["II"]: {
+        DamageRange: "80%-130%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.5,
+        CoinPower: 13,
+        Function: "[On Use] Spend up to +8 Moonflux Count (once per skill)\n[On Use] If +8 Moonflux Count was spent, heal 5 SP\n[Before Hit] At 20+ SP, deal +50% damage\n[On Hit] Inflict 1 Rupture and gain 1 Syzygy on reuse\n[After Attack] At 12 Bloody Light or more, reuse this Coin once again and gain 1 Syzygy",
+      }, 
+   },
+  },
+
+    "Decay": {
+    Icon: "WeaponSkill-Icons/Grade7/Moonblade-Dagger/Decay.png",
+    Attributes: ["Projectile"],
+    Description: "Send forth a slash of moonlight.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "80%-90%",
+        StaggerMult: 0.1,
+        FlinchMult: 0.2,
+        CoinPower: 7,
+        Function: "[On Use] At >-20 SP, lose 5 SP\n[On Use] At <-20 SP, lose 4% HP instead\n[On Reuse] SP and HP cost of 'On Use' are doubled\n[On Hit] At less than +10 Moonflux Count, gain +5 Moonflux Count",
+      }, 
+   },
+  },
+
+
     }
   },
   "Maracas": {
     Description: "A set of bright maracas.",
+    Icon: "Weapons/Maracas.png",
+    Grade: 7,
     BaseDamage: 12,
     Slots: 2,
     Skills: {
-      
+      "Dance & Song": {
+    Icon: "WeaponSkill-Icons/Grade7/Maracas/DanceSong.png",
+    Attributes: [],
+    Description: "Shake and swing a maraca, followed up with another shake and swing.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "35%-75%",
+        StaggerMult: 1.2,
+        FlinchMult: 1.5,
+        CoinPower: 8,
+        Function: "[Successful Timing] Each success increases the skill's damage by +10%\n[On Hit] Inflict +2 Sinking Count",
+      },
+      ["II"]: {
+        DamageRange: "35%-75%",
+        StaggerMult: 1.2,
+        FlinchMult: 1.5,
+        CoinPower: 8,
+        Function: "[Successful Timing] Each success increases the skill's damage by +10%\n[Successful Timing] Gain 1 Festive Fervor for each success\n[On Hit] Inflict +2 Sinking Count",
+      },
+    },
+  },
+
+   "Quickly Now!": {
+    Icon: "WeaponSkill-Icons/Grade7/Maracas/QuickNow.png",
+    Attributes: [],
+    Description: "Shake both maracas, and rapidly twirl in a flurry of advancing swings.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "40%-80%",
+        StaggerMult: 1.0,
+        FlinchMult: 1.8,
+        CoinPower: 8,
+        Function: "[Successful Timing] Each success increases the skill's damage by +10%\n[On Hit] Inflict +2 Sinking Count",
+      },
+      ["II"]: {
+        DamageRange: "45%-90%",
+        StaggerMult: 1.0,
+        FlinchMult: 2.8,
+        CoinPower: 10,
+        Function: "[Successful Timing] Each success increases the skill's damage by +10%\n[On Hit] Inflict 1 Sinking",
+      },
+      ["III"]: {
+        DamageRange: "45%-90%",
+        StaggerMult: 1.0,
+        FlinchMult: 2.8,
+        CoinPower: 10,
+        Function: "[Successful Timing] Each success increases the skill's damage by +10%\n[Successful Timing] Gain 1 Festive Fervor for each success\n[On Hit] Inflict 1 Sinking",
+      },
+    },
+  },
+
+   "Pinata Party": {
+    Icon: "WeaponSkill-Icons/Grade7/Maracas/PinataParty.png",
+    Attributes: [],
+    Description: "Crouch down and shake the maracas, then dash forward twice.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "65%-135%",
+        StaggerMult: 2.3,
+        FlinchMult: 2.5,
+        CoinPower: 15,
+        Function: "[Successful Timing] Each success increases the skill's damage by +10%\n[On Hit] Inflict 2 Sinking and +1 Sinking Count",
+      },
+      ["II"]: {
+        DamageRange: "65%-135%",
+        StaggerMult: 2.3,
+        FlinchMult: 2.5,
+        CoinPower: 15,
+        Function: "[Successful Timing] Each success increases the skill's damage by +10%\n[Successful Timing] Gain 1 Festive Fervor for each success (max. 3)\n[On Hit] Inflict 2 Sinking and +1 Sinking Count",
+      },
+    },
+  },
+
+   "Dance of Passion": {
+    Icon: "WeaponSkill-Icons/Grade7/Maracas/PassionDance.png",
+    Attributes: [],
+    Description: "",
+    Coins: {
+      ["I"]: {
+        DamageRange: "0%-0%",
+        StaggerMult: 0,
+        FlinchMult: 0,
+        CoinPower: 0,
+        Function: "[Dodge Activated] Cancel the skill and activate 'Excellent!'\n[Successful Timing] Each success increases the damage of 'Excellent!' by +25%\n[Successful Timing] [On Use] Gain 1 Festive Fervor for each success (max. 4)\n[On Hit] At 5 Festive Fervor or more, heal 15 SP to self and allies\n[On Hit] At 10 Festive Fervor, consume 10 Festive Fervor to activate Sinking Deluge\n[After Attack] Inflict 3 Sinking and +3 Sinking Count to nearby enemies, and then activate Sinking",
+      },
+    },
+  },
     }
   }, 
+
   "Chipped Axe": {
     Description: "Weathered and chipped axe that's done plently of chopping.",
+    Icon: "Weapons/ChippedAxe.png",
+    Grade: 7,
     BaseDamage: 12,
     Slots: 1,
     Skills: {
@@ -2107,33 +4737,262 @@ const Weapons = {
   }, 
   "Blast Spear": {
     Description: "A workshop gun-spear capable of shelling powerful blasts.",
+    Icon: "Weapons/BlastSpear.png",
+    Grade: 7,
     BaseDamage: 12,
     Slots: 2,
     Skills: {
+
+  "Sharp as Steel": {
+    Icon: "WeaponSkill-Icons/Grade7/Blast-Spear/SharpAsSteal.png",
+    Attributes: [],
+    Description: "Grind your weapon on the floor, then slash upwards.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "80%-90%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.0,
+        CoinPower: 10,
+        Function: "[Clash Win] Gain 1 Sharpened for 10 seconds\n[On Hit] Inflict 5 Burn"
+      }, 
+
+   },
+  },
+
+  "Refinement ": {
+    Icon: "WeaponSkill-Icons/Grade7/Blast-Spear/Refimenet.png",
+    Attributes: [],
+    Description: "Swing forwards twice.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "80%-90%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.1,
+        CoinPower: 10,
+        Function: "[Clash Win] Reuse Coin 2 (max. 1)\n[On Hit] Gain 1 Sharpened for 10 seconds\n[On Hit] Inflict 5 Burn"
+      },  
+      ["II"]: {
+        DamageRange: "100%-120%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.2,
+        CoinPower: 12,
+        Function: "[On Reuse] Perform a quick Reload, spending up to 4 Ammo from Prepared Ammo to gain 4 Ammo - Blast\n[On Reuse] With insufficient Prepared Ammo, load a singular Ammo - Blast anyways\n[Clash Win] Reuse this coin (max. 1)\n[On Hit] Inflict +1 Burn Count"
+      },
+      },
+  },
       
+  "Stab and Detonate": {
+    Icon: "WeaponSkill-Icons/Grade7/Blast-Spear/StabDetonate.png",
+    Attributes: ["Unclashable", "Grab"],
+    Description: "Stab forwards, skewering a target, then finish with a detonated explosion",
+    Coins: {
+      ["I"]: {
+        DamageRange: "50%-60%",
+        StaggerMult: 0.3,
+        FlinchMult: 1.0,
+        CoinPower: 0,
+        Function: "[On Hit] Inflict 5 Bleed"
+      }, 
+      ["II"]: {
+        DamageRange: "100%-120%",
+        StaggerMult: 0.3,
+        FlinchMult: 1.0,
+        CoinPower: 0,
+        Function: "[On Use] Spend 1 Ammo - Blast\n[On Use] With insufficient Ammo - Blast, cancel this Coin\n[Before Hit] If Ammo - Blast was spent, deal +50% damage\nBefore Hit] If Ammo - Blast was spent, Inflict 10 Burn and +1 Burn Count"
+      }, 
+
+   },
+  },
+
+  "Shell Rounds": {
+    Icon: "WeaponSkill-Icons/Grade7/Blast-Spear/ShellRounds.png",
+    Attributes: [],
+    Description: "Ready an explosive shot from your spear.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "40%-70%",
+        StaggerMult: 0.3,
+        FlinchMult: 0.7,
+        CoinPower: 10,
+        Function: "[On Use] Spend 1 Ammo - Blast\n[On Use] With insufficient Ammo - Blast, cancel this attack and Reload instead, spending up to 9 Ammo from Prepared Ammo to gain 6 Ammo - Blast\n[On Hit] Inflict 4 Burn"
+      }, 
+
+   },
+  },
+
     }
   }, 
   "Zweihander": {
     Description: "A hefty greatsword.",
+    Icon: "Weapons/Zweihander.png",
+    Grade: 7,
     BaseDamage: 14,
     Slots: 2,
     Skills: {
-      
+    "Blade Whirl": {
+    Icon: "WeaponSkill-Icons/Grade7/Zweihander/BladeWhirl.png",
+    Attributes: [],
+    Description: "Deliver two sweeping slashes.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "35%-85%",
+        StaggerMult: 0.8,
+        FlinchMult: 0.8,
+        CoinPower: 8,
+        Function: "[On Use] At 5 Defense Up, Gain 2 Bolstered for 5 secodns\n[On Use] Deal +5% Damage for every 1 Defense Up (max. 20%)\n[Clash Win] Gain 1 Defense Up for 12 seconds\n[On Hit] Gain 1 Defense Up for 12 seconds"
+      }, 
+      ["II"]: {
+        DamageRange: "35%-85%",
+        StaggerMult: 0.8,
+        FlinchMult: 0.8,
+        CoinPower: 8,
+        Function: "[On Use] Deal +5% Damage for every 1 Defense Up (max. 20%)\n[Clash Win] Gain 1 Defense Up for 12 seconds\n[On Hit] Gain 1 Defense Up for 12 seconds"
+      }, 
+   },
+  },
+
+   "Guardian": {
+    Icon: "WeaponSkill-Icons/Grade7/Zweihander/Guardian.png",
+    Attributes: [],
+    Description: "Sweep forward twice, before plunging your sword downwards.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "35%-85%",
+        StaggerMult: 0.8,
+        FlinchMult: 1.5,
+        CoinPower: 10,
+        Function: "[On Use] At 5 Defense Up, convert all Coins into Unbreakable Coins\n[On Use] Deal +5% Damage for every 1 Defense Up (max. 20%)\n[Clash Win] Gain 1 Protection"
+      }, 
+      ["II"]: {
+        DamageRange: "35%-85%",
+        StaggerMult: 0.8,
+        FlinchMult: 1.5,
+        CoinPower: 10,
+        Function: "[On Use] Deal +5% Damage for every 1 Defense Up (max. 20%)\n[On Use] At 5 Defense Up or more, gain and apply 10 Shield to allies\n[Clash Win] Gain 1 Protection"
+      }, 
+   },
+  },
+
+   "Your Shield": {
+    Icon: "WeaponSkill-Icons/Grade7/Zweihander/YourShield.png",
+    Attributes: ["Power Guard"],
+    Description: "Raise your Zweihander, preparing to block incoming attacks.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "0%-0%",
+        StaggerMult: 0.0,
+        FlinchMult: 0.0,
+        CoinPower: 9,
+        Function: "[Clash Win] Gain 2 Damage Up for 12 seconds"
+      }, 
+   },
+  },
+
+   "Defensive State": {
+    Icon: "WeaponSkill-Icons/Grade7/Zweihander/DefensiveState.png",
+    Attributes: ["Assist Defense", "Power Guard"],
+    Description: "Kick up your blade, entering a defensive stance, protecting those around you. If this unit is alone, equip 'Breakthrough' instead.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "0%-0%",
+        StaggerMult: 0.0,
+        FlinchMult: 0.0,
+        CoinPower: 0,
+        Function: "[On Use] Gain 3 Assist Defense\n[On Use] Reset the cooldown of 'Your Shield'\n[On Use] Skill is canceled when performing actions other than moving and 'Your Shield' or when Assist Defense is at 0\n[On Use] During this stance, 'Your Shield' has no cooldown and instead consumes 1 Assist Defense"
+      }, 
+   },
+  },
     }
   }, 
   "Dual Blades": {
     Description: "A pair of thick chargable blades.",
+    Icon: "Weapons/DualBlades.png",
+    Grade: 7,
     BaseDamage: 12,
     Slots: 2,
     Skills: {
-      
+
+  "Arcslice": {
+    Icon: "WeaponSkill-Icons/Grade7/Dual-Blades/Arcslice.png",
+    Attributes: [],
+    Description: "Dash forwards for two slices.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "80%-90%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.1,
+        CoinPower: 9,
+        Function: "[On Hit] Gain +5 Charge Count"
+      }, 
+      ["II"]: {
+        DamageRange: "80%-90%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.5,
+        CoinPower: 10,
+        Function: "[On Hit] At +6 Charge Count or more, inflict 5 Defense Down for 5 seconds"
+      }, 
+   },
+  },
+
+  "Roundup": {
+    Icon: "WeaponSkill-Icons/Grade7/Dual-Blades/RounUp.png",
+    Attributes: ["Multi-Hit"],
+    Description: "Advance forwards while spinning, then slash outwards.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "80%-90%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.1,
+        CoinPower: 10,
+        Function: "[On Hit] Gain +4 Charge Count"
+      }, 
+      ["II"]: {
+        DamageRange: "80%-110%",
+        StaggerMult: 0.5,
+        FlinchMult: 1.5,
+        CoinPower: 11,
+        Function: "[On Hit] At +6 Charge Count or more, gain 2 Haste for 5 seconds"
+      }, 
+   },
+  },
+
+ "Rip n' Tear": {
+    Icon: "WeaponSkill-Icons/Grade7/Dual-Blades/RipTear.png",
+    Attributes: ["Unclashable", "Multi-Hit"],
+    Description: "Step back, then lunge for a flurry of slashes. Continue the attack with sufficient Charge.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "100%-150%",
+        StaggerMult: 0.5,
+        FlinchMult: 0.1,
+        CoinPower: 0,
+        Function: "[On Hit] Next Coins deals +80% damage\n[After Attack] Spend up to +7 Charge Count\n[After Attack] If +7 Charge Count was spent, reuse this coin (max. 3)"
+      }, 
+   },
+  },
+  
+"Splistream": {
+    Icon: "WeaponSkill-Icons/Grade7/Dual-Blades/Slipstream.png",
+    Attributes: [],
+    Description: "Dodge backwards. Can be used during 'Rip n' Tear' to pause it.",
+    Coins: {
+      ["I"]: {
+        DamageRange: "0%-0%",
+        StaggerMult: 0.0,
+        FlinchMult: 0.0,
+        CoinPower: 0,
+        Function: "[On Dodge] Gain +5 Charge Count\n[On Dodge] Refund cooldown of 'Slipstream' by 50%\n[On Dodge] If used during 'Rip n' Tear', refund cooldown of 'Slipstream' by 99% instead"
+      }, 
+   },
+  },
+
     }
   }, 
 };
 
 
 
-    const skillsData = {
+   const skillsData = {
       Instincts: {
         "i1": { type: "Passive", name: "Damage I", branch: "[Damage Bonus]", desc: "Deal +2.5% Damage", icon: "Skill-Icons/DamageUp.png", cost: 1, requirement: [] },
         "i2": { type: "Passive", name: "Stagger Damage I", branch: "[Damage Bonus]", desc: "Deal +2.5% Stagger Damage", icon: "Skill-Icons/StaggerDamageUp.png", cost: 1, requirement: [] },
@@ -2171,8 +5030,8 @@ const Weapons = {
       },
       Fortitude: {
         "f1": { type: "Passive", name: "Defense Boost I", branch: "[Stat Bonus]", desc: "Increase Defense by 5%", icon: "Skill-Icons/DefenseBoost.png", cost: 1, requirement: [] },
-        "f2": { type: "Passive", name: "Health Boost I", branch: "[Stat Bonus]", desc: "Increase HP by 5%", icon: "Skill-Icons/PlaceHolder.png", cost: 1, requirement: [] },
-        "f3": { type: "Passive", name: "Stagger Resistance I", branch: "[Stat Bonus]", desc: "Increase maximum Stagger by +5%", icon: "Skill-Icons/PlaceHolder.png", cost: 1, requirement: [] },
+        "f2": { type: "Passive", name: "Health Boost I", branch: "[Stat Bonus]", desc: "Increase HP by 5%", icon: "Skill-Icons/HealthBoost.png", cost: 1, requirement: [] },
+        "f3": { type: "Passive", name: "Stagger Resistance I", branch: "[Stat Bonus]", desc: "Increase maximum Stagger by +5%", icon: "Skill-Icons/StaggerResist.png", cost: 1, requirement: [] },
         
         "f4": { type: "Auxilary Ability", name: "Brace Up", branch: "[Auxilary Ability]", desc: "[On Use] Gain 1 Resilence for 5 seconds", icon: "Skill-Icons/BraceUp.png", cost: 1, requirement: ["f1"] },
         "f5": { type: "Passive", name: "Lasting", branch: "[Protection]", desc: "Protection lasts +3 seconds longer", icon: "Skill-Icons/Lasting.png", cost: 1, requirement: ["f1"] },
@@ -2181,11 +5040,11 @@ const Weapons = {
         
         "f8": { type: "Passive", name: "Fortified", branch: "[Protection]", desc: "Protection will block an additional 15% damage", icon: "Skill-Icons/Fortified.png", cost: 1, requirement: ["f4", "f5"] },
         "f9": { type: "Passive", name: "Punch Up", branch: "[Health Difference]", desc: "Take -10% damage and deal +10% to enemies with higher HP% than you", icon: "Skill-Icons/PunchUp.png", cost: 1, requirement: ["f6"] },
-        "f10": { type: "Passive", name: "Health Boost II", branch: "[Stagger]", desc: "Increase HP by 5%", icon: "Skill-Icons/PlaceHolder.png", cost: 1, requirement: ["f6"] },
-        "f11": { type: "Passive", name: "Stagger Resistance II", branch: "[Stagger]", desc: "Increase maximum Stagger by +5%", icon: "Skill-Icons/PlaceHolder.png", cost: 1, requirement: ["f7"] },
+        "f10": { type: "Passive", name: "Health Boost II", branch: "[Stagger]", desc: "Increase HP by 5%", icon: "Skill-Icons/HealthBoost.png", cost: 1, requirement: ["f6"] },
+        "f11": { type: "Passive", name: "Stagger Resistance II", branch: "[Stagger]", desc: "Increase maximum Stagger by +5%", icon: "Skill-Icons/StaggerResist.png", cost: 1, requirement: ["f7"] },
         
         "f12": { type: "Passive", name: "Power Through", branch: "[Protection]", desc: "When taking damage, for every 5% of HP lost, gain 1 Protection up to 5", icon: "Skill-Icons/PowerThrough.png", cost: 1, requirement: ["f8"] },
-        "f13": { type: "Passive", name: "Die Hard", branch: "[Hard Stun Recover]", desc: "When recovering from knockdown, Stagger, or Panic, gain 2 Protection. At less than 50%, gain 3 Protection instead.", icon: "Skill-Icons/PlaceHolder.png", cost: 1, requirement: ["f9"] },
+        "f13": { type: "Passive", name: "Die Hard", branch: "[Hard Stun Recover]", desc: "When recovering from knockdown, Stagger, or Panic, gain 2 Protection. At less than 50%, gain 3 Protection instead.", icon: "Skill-Icons/DieHard.png", cost: 1, requirement: ["f9"] },
         "f13.5": { type: "Passive", name: "Deliverance", branch: "[Clash with Health Difference]", desc: "When succesfully reviving an ally, the ally will gain 2 Protection on next Combat Start", icon: "Skill-Icons/Deliverance.png", cost: 1, requirement: ["f10"] },
         "f14": { type: "Passive", name: "Reinforced Guard", branch: "[Guard]", desc: "Guarding attacks will grant you a 10% max HP shield (60s CD)", icon: "Skill-Icons/ReinfoceGuard.png", cost: 1, requirement: ["f10"] },
         "f15": { type: "Passive", name: "Shatterprof", branch: "[Stagger]", desc: "Stagger damage taken cannot exceed 50% Max Stagger at time", icon: "Skill-Icons/ShatterProof.png", cost: 1, requirement: ["f11"] },
@@ -2196,8 +5055,8 @@ const Weapons = {
         "f19": { type: "Passive", name: "Shrug Off", branch: "[Stagger]", desc: "Negate the very first instance of Stagger and gain Resilence afterwards", icon: "Skill-Icons/ShrugOff.png", cost: 2, requirement: ["f15"] },
         
         "f20": { type: "Passive", name: "Defense Boost II", branch: "[Stat Bonus]", desc: "Increase Defense by 5%", icon: "Skill-Icons/DefenseBoost.png", cost: 2, requirement: ["f16"] },
-        "f21": { type: "Passive", name: "Health Boost III", branch: "[Stat Bonus]", desc: "Increase HP by 5%", icon: "Skill-Icons/PlaceHolder.png", cost: 2, requirement: ["f17", "f18"] },
-        "f22": { type: "Passive", name: "Stagger Resistance III", branch: "[Stat Bonus]", desc: "Increase maximum Stagger by 5%", icon: "Skill-Icons/PlaceHolder.png", cost: 2, requirement: ["f19"] },
+        "f21": { type: "Passive", name: "Health Boost III", branch: "[Stat Bonus]", desc: "Increase HP by 5%", icon: "Skill-Icons/HealthBoost.png", cost: 2, requirement: ["f17", "f18"] },
+        "f22": { type: "Passive", name: "Stagger Resistance III", branch: "[Stat Bonus]", desc: "Increase maximum Stagger by 5%", icon: "Skill-Icons/StaggerResist.png", cost: 2, requirement: ["f19"] },
         
         "f23": { type: "Passive", name: "Thorns", branch: "[Shield & Protection]", desc: "When taking damage with a Shield or Protection, deal damage equal to 5% your maximum HP to the attacker (3s CD)", icon: "Skill-Icons/Thorns.png", cost: 2, requirement: ["f20"] },
         "f24": { type: "Passive", name: "Strong Arm", branch: "[Power Guard]", desc: "Power Guarding an attack inflict 1 Paralyze (3s CD) and deals an additional +5% Max Stagger Damage", icon: "Skill-Icons/StrongArm.png", cost: 2, requirement: ["f21"] },
@@ -2206,17 +5065,17 @@ const Weapons = {
         "p1": { type: "Passive", name: "Cooldown Boost I", branch: "[Cooldown Reduction]", desc: "Cooldowns are 5% faster", icon: "Skill-Icons/CooldownBoost.png", cost: 1, requirement: [] },
         "p2": { type: "Passive", name: "Sanity Boost I", branch: "[SP Bonus]", desc: "Heal +10% Sanity from all sources (rounded up)", icon: "Skill-Icons/SanityBoost.png", cost: 1, requirement: [] },
         
-        "p3": { type: "Auxilary Ability", name: "Recursive Thinking", branch: "[Ability]", desc: "[1] [On Use] Lose 15 SP\n[On Use] Reduce the cooldown of the last skill used by 40%", icon: "Skill-Icons/PlaceHolder.png", cost: 1, requirement: ["p1"] },
+        "p3": { type: "Auxilary Ability", name: "Recursive Thinking", branch: "[Ability]", desc: "[1] [On Use] Lose 15 SP\n[On Use] Reduce the cooldown of the last skill used by 40%", icon: "Skill-Icons/Think.png", cost: 1, requirement: ["p1"] },
         "p4": { type: "Passive", name: "Cooldown Boost II", branch: "[Cooldown Reduction]", desc: "Cooldowns are 5% faster", icon: "Skill-Icons/CooldownBoost.png", cost: 1, requirement: ["p1"] },
         "p5": { type: "Passive", name: "Induction", branch: "[Cooldown Reduction]", desc: "When gaining SP, lower the current timer of a random skill cooldown by 15% of its original CD (5s CD)", icon: "Skill-Icons/Induction.png", cost: 1, requirement: ["p1"] },
         "p6": { type: "Passive", name: "Plunge", branch: "[Conditional Damage Buff]", desc: "Deal +10% damage to targets with Sinking", icon: "Skill-Icons/Plunge.png", cost: 1, requirement: ["p2"] },
         "p7": { type: "Passive", name: "Sanity Boost II", branch: "[SP Bonus]", desc: "Heal +10% Sanity from all sources (rounded up)", icon: "Skill-Icons/SanityBoost.png", cost: 1, requirement: ["p2"] },
-        "p8": { type: "Auxilary Ability", name: "Focus Burst", branch: "[Ability]", desc: "[Unclashable] [Multi-Hit]\n[1] [On Use] Lose 5 SP\n[On Hit] Inflict +2 Sinking Count and 1 Feeble for 5 seconds (8 Base DMG) (75%-90%)", icon: "Skill-Icons/PlaceHolder.png", cost: 1, requirement: ["p2"] },
+        "p8": { type: "Auxilary Ability", name: "Focus Burst", branch: "[Ability]", desc: "[Unclashable] [Multi-Hit]\n[1] [On Use] Lose 5 SP\n[On Hit] Inflict +2 Sinking Count and 1 Feeble for 5 seconds (8 Base DMG) (75%-90%)", icon: "Skill-Icons/FocusBurst.png", cost: 1, requirement: ["p2"] },
         
         "p9": { type: "Passive", name: "Supercede", branch: "[Cooldown Reduction]", desc: "When dodging an attack, if a cooldown is below 4s, reduce it by 100% (once per dodge)", icon: "Skill-Icons/Supercede.png", cost: 1, requirement: ["p4"] },
         "p10": { type: "Passive", name: "Left Side", branch: "[Cooldown Reduction]", desc: "At 8+ SP, when putting a Skill on cooldown, spend 8 SP to reduce it by 40%", icon: "Skill-Icons/LeftSide.png", cost: 1, requirement: ["p4", "p5"] },
         "p11": { type: "Passive", name: "Facade", branch: "[High SP Bonus]", desc: "At 20+ SP, cooldowns are 15% faster, but lose 4 SP when hit (45s CD when deactivated)", icon: "Skill-Icons/Facade.png", cost: 1, requirement: ["p5"] },
-        "p12": { type: "Passive", name: "Cascade", branch: "[SP Damage Bonus]", desc: "When you activate Sinking on enemy with <0 SP, deal +25% SP damage (rounded up)", icon: "Skill-Icons/PlaceHolder.png", cost: 1, requirement: ["p6"] },
+        "p12": { type: "Passive", name: "Cascade", branch: "[SP Damage Bonus]", desc: "When you activate Sinking on enemy with <0 SP, deal +25% SP damage (rounded up)", icon: "Skill-Icons/Cascade.png", cost: 1, requirement: ["p6"] },
         "p13": { type: "Passive", name: "Drown", branch: "[Panic Activation]", desc: "When you activate sinking on enemy with <-30 SP, forcibly activate panic on them (45s CD)", icon: "Skill-Icons/Drown.png", cost: 1, requirement: ["p6"] },
         "p14": { type: "Passive", name: "Ebb and Flow", branch: "[SP Balance]", desc: "At 0+ SP, take -10% damage. At <0 SP, take +10% damage", icon: "Skill-Icons/EbbFlow.png", cost: 1, requirement: ["p7"] },
         "p15": { type: "Passive", name: "Sticks and Stones", branch: "[Damage Reduction]", desc: "At 0+ SP, when taking damage greater than 5% of your max HP, consume 10 SP to reduce the damage by 50% and briefly provide flinch immunity (10s CD)", icon: "Skill-Icons/SticksNStones.png", cost: 1, requirement: ["p7"] },
@@ -2238,7 +5097,7 @@ const Weapons = {
         "t4": { type: "Auxilary Ability", name: "Analyze Weakness", branch: "[Ability]", desc: "[Unclashable]\n[1] [On Use] Inflict 2 Fragile for 10 seconds (1 Base DMG) (1%-1%)", icon: "Skill-Icons/AnalyzeWeakness.png", cost: 1, requirement: ["t1"] },
         "t5": { type: "Passive", name: "Blaze", branch: "[Conditional Damage Buff]", desc: "Deal +5% damage to targets with Burn", icon: "Skill-Icons/Blaze.png", cost: 1, requirement: ["t1"] },
         "t6": { type: "Passive", name: "Overwhelm", branch: "[Strength]", desc: "When winning 2 clashes in a row within 5 seconds, gain 2 Strength for 5 seconds (10s CD)", icon: "Skill-Icons/Overwhelm.png", cost: 1, requirement: ["t2"] },
-        "t7": { type: "Auxilary Ability", name: "Ace up the Sleeve", branch: "[Ability]", desc: "[1] [On Use] Gain 10 Strength for 2 seconds\n[On Heads] Either gain 5 Feeble for 6 seconds or 2 Strength for 3 seconds\n[After Attack] Gain 20 Rupture and 2 Bind for 6 seconds", icon: "Skill-Icons/PlaceHolder.png", cost: 1, requirement: ["t2"] },
+        "t7": { type: "Auxilary Ability", name: "Ace up the Sleeve", branch: "[Ability]", desc: "[1] [On Use] Gain 10 Strength for 2 seconds\n[On Heads] Either gain 5 Feeble for 6 seconds or 2 Strength for 3 seconds\n[After Attack] Gain 20 Rupture and 2 Bind for 6 seconds", icon: "Skill-Icons/AceUp.png", cost: 1, requirement: ["t2"] },
         
         "t8": { type: "Passive", name: "Barbed", branch: "[Rupture]", desc: "On Clash Win, inflict +2 Rupture Count (6s CD)", icon: "Skill-Icons/Barbed.png", cost: 1, requirement: ["t3"] },
         "t9": { type: "Passive", name: "Vital Point", branch: "[Fragile]", desc: "Fragile inflicted by you last +3s longer", icon: "Skill-Icons/VitalPoint.png", cost: 1, requirement: ["t4"] },
@@ -2257,17 +5116,17 @@ const Weapons = {
         
         "t21": { type: "Passive", name: "Crumble", branch: "[M1 Buff]", desc: "Final M1 inflicts +1 Rupture Count and does not consume Rupture Count", icon: "Skill-Icons/Crumple.png", cost: 1, requirement: ["t14"] },
         "t22": { type: "Passive", name: "Lucky Number", branch: "[Rupture]", desc: "When attacking enemies with 5+ Rupture and +3 Rupture Count, multiply Rupture by 25%, then activate Rupture twice (30s CD)", icon: "Skill-Icons/LuckyNumbers.png", cost: 1, requirement: ["t14"] },
-        "t23": { type: "Passive", name: "Black Flame", branch: "[Burn]", desc: "When attacking enemies with 20+ Burn Potency, inflict (Potency / 10) Fragile for 7 seconds (max. 10, 60s CD)", icon: "Skill-Icons/PlaceHolder.png", cost: 2, requirement: ["t17"] },
+        "t23": { type: "Passive", name: "Black Flame", branch: "[Burn]", desc: "When attacking enemies with 20+ Burn Potency, inflict (Potency / 10) Fragile for 7 seconds (max. 10, 60s CD)", icon: "Skill-Icons/DarkFlames.png", cost: 2, requirement: ["t17"] },
         "t24": { type: "Passive", name: "Trailblaze", branch: "[Burn]", desc: "When attacking enemies with less than +3 Burn Count, inflict +2 Burn Count (45s CD)", icon: "Skill-Icons/TrailBlaze.png", cost: 1, requirement: ["t18"] },
-        "t25": { type: "Passive", name: "White Flame", branch: "[Burn]", desc: "When attacking enemies with 20+ Burn Potency, gain (Potency / 4) Healing for 2 seconds (max. 10, 60s CD)", icon: "Skill-Icons/PlaceHolder.png", cost: 2, requirement: ["t18"] },
+        "t25": { type: "Passive", name: "White Flame", branch: "[Burn]", desc: "When attacking enemies with 20+ Burn Potency, gain (Potency / 4) Healing for 2 seconds (max. 10, 60s CD)", icon: "Skill-Icons/WhiteFlames.png", cost: 2, requirement: ["t18"] },
         
         "t26": { type: "Passive", name: "Joy", branch: "[Rupture]", desc: "Every 30 seconds, inflict +3 Rupture Count to all nearby enemies", icon: "Skill-Icons/Joy.png", cost: 3, requirement: ["t21"] },
         "t27": { type: "Passive", name: "Serrated Edge", branch: "[Rupture]", desc: "When activating the final count of Rupture, multiply Rupture by 50% for that activation (15s CD)", icon: "Skill-Icons/SerratedEdge.png", cost: 2, requirement: ["t22"] },
-        "t28": { type: "Passive", name: "Conflagration", branch: "[Burn]", desc: "When attacking enemies with 10+ Burn Potency, multiple Burn by 50% (max. 20, 20s CD)", icon: "Skill-Icons/Conflagration.png", cost: 2, requirement: ["t23", "t24", "t25"] },
+        "t28": { type: "Passive", name: "Conflagration", branch: "[Burn]", desc: "When attacking enemies with 10+ Burn Potency, multiply Burn by 50% (max. 20, 20s CD)", icon: "Skill-Icons/Conflagration.png", cost: 2, requirement: ["t23", "t24", "t25"] },
       },
       Haste: {
         "h1": { type: "Passive", name: "Friction", branch: "[Conditional Damage Buff]", desc: "Consuming Charge gives 1 Strength for 2 seconds", icon: "Skill-Icons/Friction.png", cost: 1, requirement: [] },
-        "h2": { type: "Passive", name: "Speed Boost I", branch: "[Stat Bonus]", desc: "Increases movement speed by 5%", icon: "Skill-Icons/PlaceHolder.png", cost: 1, requirement: [] },
+        "h2": { type: "Passive", name: "Speed Boost I", branch: "[Stat Bonus]", desc: "Increases movement speed by 5%", icon: "Skill-Icons/SpeedBoost.png", cost: 1, requirement: [] },
         "h3": { type: "Passive", name: "Evasion I", branch: "[Dodge]", desc: "Increase  dodge frames by 20% during Q dodge", icon: "Skill-Icons/Evasion.png", cost: 1, requirement: [] },
         "h4": { type: "Passive", name: "Critical Boost I", branch: "[Poise]", desc: "Crits deal an additional +5% damage", icon: "Skill-Icons/PoiseBoost.png", cost: 1, requirement: [] },
         
@@ -2275,16 +5134,16 @@ const Weapons = {
         "h5.5": { type: "Passive", name: "Grounding", branch: "[Charge]", desc: "When reaching <5 Charge Count, gain 3 Protection (12s CD)", icon: "Skill-Icons/Grounding.png", cost: 1, requirement: ["h1"] },
         "h6": { type: "Passive", name: "Quickness", branch: "[Haste]", desc: "Gain an additional +1.5% Speed boost per Haste (applies to attacks and movement)", icon: "Skill-Icons/Quickness.png", cost: 1, requirement: ["h2"] },
         "h7": { type: "Auxilary Ability", name: "Quick Attack", branch: "[Ability]", desc: "[1] [Before Hit] Deal +10% damage per Haste on self (max. 50%)\n[On Hit] Gain 1 Haste for 5 seconds (10 Base DMG) (50%-100%)", icon: "Skill-Icons/QuickAttack.png", cost: 1, requirement: ["h2"] },
-        "h8": { type: "Passive", name: "Momentum Shift", branch: "[Dodge]", desc: "Dodging an attack grants 3 Strength for 2 seconds (10s CD)", icon: "Skill-Icons/PlaceHolder.png", cost: 1, requirement: ["h3"] },
+        "h8": { type: "Passive", name: "Momentum Shift", branch: "[Dodge]", desc: "Dodging an attack grants 3 Strength for 2 seconds (10s CD)", icon: "Skill-Icons/MomentumShift.png", cost: 1, requirement: ["h3"] },
         "h9": { type: "Passive", name: "High-level Acrobatics", branch: "[Dodge]", desc: "Using your evasive (B) additionally grants 3 Haste for 5 seconds", icon: "Skill-Icons/Acrobatic.png", cost: 1, requirement: ["h3"] },
         "h10": { type: "Passive", name: "Unneving Agility", branch: "[Dodge]", desc: "Dodging an attack lowers the attacker's Sanity by 2. Increased to 5 for ranged attacks (4s CD)", icon: "Skill-Icons/PlaceHolder.png", cost: 1, requirement: ["h3"] },
-        "h11": { type: "Passive", name: "Harmony", branch: "[Poise]", desc: "On Crit and at +15 Poise, spend 2 Poise to gain 2 Protection, Haste, or Bolstered for 5 seconds (15s CD)", icon: "Skill-Icons/PlaceHolder.png", cost: 1, requirement: ["h4"] },
+        "h11": { type: "Passive", name: "Harmony", branch: "[Poise]", desc: "On Crit and at +15 Poise, spend 2 Poise to gain 2 Protection, Haste, or Bolstered for 5 seconds (15s CD)", icon: "Skill-Icons/Harmonica.png", cost: 1, requirement: ["h4"] },
         "h12": { type: "Passive", name: "Chaos", branch: "[Poise]", desc: "On Crit and at +15 Poise, spend 2 Poise to inflict 2 Fragile, Bind, or Impaired for 5 seconds (15s CD)", icon: "Skill-Icons/Chaos.png", cost: 1, requirement: ["h4"] },
         "h13": { type: "Passive", name: "Clear Mirror", branch: "[Poise]", desc: "On Crit, gain 2 Strength for 5 seconds (16s CD)", icon: "Skill-Icons/ClearMirror.png", cost: 1, requirement: ["h4"] },
        
         "h13.5": { type: "Passive", name: "Alternating Current", branch: "[Charge]", desc: "Attacks that consume Charge alternate between inflicting Fragile for 6 seconds and gaining 3 Defense Up for 6 seconds", icon: "Skill-Icons/AlteringCurrent.png", cost: 1, requirement: ["h5"] },
         "h14": { type: "Passive", name: "Defibrillator", branch: "[Charge]", desc: "Consuming Charge heals Maximum HP equal to (½ * Charge consumed)%", icon: "Skill-Icons/Defibrillator.png", cost: 1, requirement: ["h5.5"] },
-        "h15": { type: "Passive", name: "Speed Boost II", branch: "[Stat Bonus]", desc: "Increase movement speed by +5%", icon: "Skill-Icons/PlaceHolder.png", cost: 1, requirement: ["h6", "h7"] },
+        "h15": { type: "Passive", name: "Speed Boost II", branch: "[Stat Bonus]", desc: "Increase movement speed by +5%", icon: "Skill-Icons/SpeedBoost.png", cost: 1, requirement: ["h6", "h7"] },
         "h16": { type: "Passive", name: "Evasion II", branch: "[Dodges]", desc: "Increase dodge frames by 30% during Q dodge", icon: "Skill-Icons/Evasion.png", cost: 1, requirement: ["h8", "h9", "h10"] },
         "h17": { type: "Passive", name: "Criticality", branch: "[Poise]", desc: "On Crit and at +20 Poise spend 3 Poise to gain +1 Poise Count (2s CD)", icon: "Skill-Icons/Critically.png", cost: 2, requirement: ["h11", "h12"] },
         "h18": { type: "Passive", name: "Critical Finish", branch: "[M1 Buff]", desc: "Final M1 will always deal Critical Damage and gives +1 Poise Count", icon: "Skill-Icons/CriticalFinish.png", cost: 1, requirement: ["h13"] },
@@ -2367,59 +5226,59 @@ function buildTree(groupName, treeEl, categoryColor) {
   const groupData = skillsData[groupName] || {};
   const nodePositions = {};
 
-const raw = {};
-rows.forEach((rowIds, rowIndex) => {
-  const count = rowIds.length;
-  if (count === 0) return;
-  const totalWidth = (count - 1) * nodeSpacing;
-  const startX = -(totalWidth / 2);        
-  const topY   = rowIndex * rowSpacing;      
+  const raw = {};
+  rows.forEach((rowIds, rowIndex) => {
+    const count = rowIds.length;
+    if (count === 0) return;
+    const totalWidth = (count - 1) * nodeSpacing;
+    const startX = -(totalWidth / 2);
+    const topY   = rowIndex * rowSpacing;
 
-  rowIds.forEach((id, colIndex) => {
-    if (!groupData[id]) return;
-    raw[id] = { left: startX + colIndex * nodeSpacing, top: topY };
+    rowIds.forEach((id, colIndex) => {
+      if (!groupData[id]) return;
+      raw[id] = { left: startX + colIndex * nodeSpacing, top: topY };
+    });
   });
-});
 
-const ids = Object.keys(raw);
-let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-ids.forEach(id => {
-  const p = raw[id];
-  minX = Math.min(minX, p.left); maxX = Math.max(maxX, p.left);
-  minY = Math.min(minY, p.top);  maxY = Math.max(maxY, p.top);
-});
-const cx = (minX + maxX) / 2;
-const cy = (minY + maxY) / 2;
+  const ids = Object.keys(raw);
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  ids.forEach(id => {
+    const p = raw[id];
+    minX = Math.min(minX, p.left); maxX = Math.max(maxX, p.left);
+    minY = Math.min(minY, p.top);  maxY = Math.max(maxY, p.top);
+  });
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
 
-ids.forEach(id => {
-  nodePositions[id] = {
-    left: raw[id].left - cx,
-    top:  raw[id].top  - cy
-  };
-});
-ids.forEach(id => {
-  const skill = groupData[id];
-  const pos = nodePositions[id];
+  ids.forEach(id => {
+    nodePositions[id] = {
+      left: raw[id].left - cx,
+      top:  raw[id].top  - cy
+    };
+  });
+  ids.forEach(id => {
+    const skill = groupData[id];
+    const pos = nodePositions[id];
 
-  const wrapper = document.createElement('div');
-  wrapper.className = 'SkillNodeWrapper';
-  wrapper.style.left = `${pos.left}px`;
-  wrapper.style.top  = `${pos.top}px`;
-  wrapper.setAttribute('data-name', skill.name);
+    const wrapper = document.createElement('div');
+    wrapper.className = 'SkillNodeWrapper';
+    wrapper.style.left = `${pos.left}px`;
+    wrapper.style.top  = `${pos.top}px`;
+    wrapper.setAttribute('data-name', skill.name);
 
-  const node = document.createElement('div');
-node.className = 'BaseSkill';
-node.dataset.skill = id;
-node.dataset.group = groupName;
+    const node = document.createElement('div');
+    node.className = 'BaseSkill';
+    node.dataset.skill = id;
+    node.dataset.group = groupName;
 
-const icon = document.createElement('div');
-icon.className = 'skill-icon';
-if (skill.icon) icon.style.backgroundImage = `url('${skill.icon}')`;
+    const icon = document.createElement('div');
+    icon.className = 'skill-icon';
+    if (skill.icon) icon.style.backgroundImage = `url('${skill.icon}')`;
 
-node.appendChild(icon);
-wrapper.appendChild(node);
-  treeEl.appendChild(wrapper);
-});
+    node.appendChild(icon);
+    wrapper.appendChild(node);
+    treeEl.appendChild(wrapper);
+  });
 
   nodePositionsByGroup[groupName] = nodePositions;
 
@@ -2506,7 +5365,6 @@ const treeMap = {
 const preloadBg = new Image();
 preloadBg.src = 'Box.jpg';
 
-
 Object.values(treeMap).forEach(({ name, tree, color }) => buildTree(name, tree, color));
 
 const allGroupIds = ['SkillsBgGroup', 'InstinctsGroup', 'FortitudeGroup', 'PrudenceGroup', 'TemperanceGroup', 'SpeedGroup'];
@@ -2542,18 +5400,26 @@ let currentXP = 0;
 let skillPoints = 0;
 let currentOrigin = "Backstreets";
 const unlockedSkills = new Set();
-let currentBuildId = null; 
+let currentBuildId = null;
+
+
+const GradeColors = {
+  9: "#888888",
+  8: "#beffbe",
+  7: "#72ff62",
+  6: "#3fff29",
+};
 
 Object.keys(Origins).forEach(originName => {
   const optionDiv = document.createElement('div');
   optionDiv.className = 'select-option';
   optionDiv.textContent = originName;
   optionDiv.dataset.value = originName;
-  
+
   optionDiv.addEventListener('mouseenter', () => {
     const bonuses = Origins[originName].Bonuses;
-    originTooltip.innerHTML = ''; 
-    
+    originTooltip.innerHTML = '';
+
     if (bonuses) {
       Object.values(bonuses).forEach(bonusText => {
         const bonusDiv = document.createElement('div');
@@ -2562,30 +5428,30 @@ Object.keys(Origins).forEach(originName => {
         originTooltip.appendChild(bonusDiv);
       });
     }
-    
+
     originTooltip.classList.add('active');
   });
-  
+
   optionDiv.addEventListener('click', () => {
     const newOrigin = originName;
     const bonusPoints = 9 - currentGrade;
-    
+
     if (currentOrigin === "Washed Up Fixer" && newOrigin !== "Washed Up Fixer") {
       skillPoints -= bonusPoints;
     } else if (currentOrigin !== "Washed Up Fixer" && newOrigin === "Washed Up Fixer") {
       skillPoints += bonusPoints;
     }
-    
+
     currentOrigin = newOrigin;
     selectedOriginText.textContent = currentOrigin;
     skillPointDisplay.textContent = skillPoints;
-    
+
     selectOptions.classList.remove('open');
     originTooltip.classList.remove('active');
     saveToLocal();
     refreshCurrentPanel();
   });
-  
+
   optionsList.appendChild(optionDiv);
 });
 
@@ -2595,7 +5461,8 @@ selectTrigger.addEventListener('click', (e) => {
 });
 
 document.addEventListener('click', (e) => {
-  if (!document.getElementById('customSelect').contains(e.target)) {
+  const customSelect = document.getElementById('customSelect');
+  if (customSelect && !customSelect.contains(e.target)) {
     selectOptions.classList.remove('open');
     originTooltip.classList.remove('active');
   }
@@ -2612,14 +5479,13 @@ function updateStats() {
     const data = skillsData[group]?.[id];
     if (!data) return;
 
-    
     if (data.name.includes("Health Boost I")) healthMult += 5;
     if (data.name.includes("Health Boost II")) healthMult += 5;
     if (data.name.includes("Health Boost III")) healthMult += 5;
-    
+
     if (data.name.includes("Defense Boost I")) defenseMult += 5;
     if (data.name.includes("Defense Boost II")) defenseMult += 5;
-    
+
     if (data.name.includes("Stagger Resistance I")) staggerMult += 5;
     if (data.name.includes("Stagger Resistance II")) staggerMult += 5;
     if (data.name.includes("Stagger Resistance III")) staggerMult += 5;
@@ -2643,13 +5509,14 @@ function updateStats() {
   document.getElementById('sideHealth').textContent = finalHealth;
   document.getElementById('sideStagger').textContent = finalStagger;
   document.getElementById('sideDefense').textContent = finalDefense;
-  
+
   const defenseReduction = (finalDefense / (finalDefense + 80) * 100).toFixed(2);
   document.querySelector('.stat-reduction').textContent = `${defenseReduction}% reduction of base damage`;
 }
 
 function saveToLocal() {
   const localState = {
+    currentBuildId,
     currentGrade,
     currentXP,
     skillPoints,
@@ -2659,8 +5526,11 @@ function saveToLocal() {
       Positive: Array.from(selectedTraits.Positive),
       Negative: Array.from(selectedTraits.Negative)
     },
+    equippedWeapons: equippedWeapons, 
+    equippedAbilities: equippedAbilities,
+    
     buildName: document.getElementById('buildName')?.value ?? '',
-    buildDescription: document.getElementById('buildDescription').value
+    buildDescription: document.getElementById('buildDescription')?.value ?? ''
   };
   localStorage.setItem('purgatorio_build', JSON.stringify(localState));
 }
@@ -2671,40 +5541,63 @@ function loadFromLocal() {
 
   try {
     const data = JSON.parse(saved);
+    
+    currentBuildId = data.currentBuildId ?? null;
+    
     currentGrade = data.currentGrade ?? 9;
     currentXP = data.currentXP ?? 0;
     skillPoints = data.skillPoints ?? 0;
     currentOrigin = data.currentOrigin ?? "Backstreets";
 
-    const descEl = document.getElementById('buildDescription');
-    if (descEl) descEl.value = data.buildDescription ?? '';   
-    const nameEl = document.getElementById('buildName');
-if (nameEl) nameEl.value = data.buildName ?? '';
-    selectedOriginText.textContent = currentOrigin;
-    
-    
-    unlockedSkills.clear();
-    if (data.unlockedSkills) {
-      data.unlockedSkills.forEach(key => unlockedSkills.add(key));
-    }
-    if (data.selectedTraits) {
-  selectedTraits.Positive.clear();
-  selectedTraits.Negative.clear();
-  (data.selectedTraits.Positive || []).forEach(n => selectedTraits.Positive.add(n));
-  (data.selectedTraits.Negative || []).forEach(n => selectedTraits.Negative.add(n));
-  updateTraitsUI();
-}
-    
     gradeDisplay.textContent = `Grade ${currentGrade}`;
     skillPointDisplay.textContent = skillPoints;
     gradeBarFill.style.transition = '0s';
     gradeBarFill.style.width = `${(currentXP / 3) * 100}%`;
+    selectedOriginText.textContent = currentOrigin;
+
+    const descEl = document.getElementById('buildDescription');
+    if (descEl) descEl.value = data.buildDescription ?? '';   
+    const nameEl = document.getElementById('buildName');
+    if (nameEl) nameEl.value = data.buildName ?? '';
+
+    unlockedSkills.clear();
+    if (data.unlockedSkills) {
+      data.unlockedSkills.forEach(key => unlockedSkills.add(key));
+    }
+
+    if (data.equippedWeapons) {
+      equippedWeapons[0] = data.equippedWeapons[0] || null;
+      equippedWeapons[1] = data.equippedWeapons[1] || null;
+    }
+    if (data.equippedAbilities) {
+      for (let i = 0; i < 4; i++) {
+        equippedAbilities[i] = data.equippedAbilities[i] || null;
+      }
+    }
 
     unlockedSkills.forEach(key => {
-  const [group, id] = key.split(':');
-  setSkillVisualState(group, id, true);
-});
+      const [group, id] = key.split(':');
+      setSkillVisualState(group, id, true);
+    });
+
+    if (data.selectedTraits) {
+      selectedTraits.Positive.clear();
+      selectedTraits.Negative.clear();
+      (data.selectedTraits.Positive || []).forEach(n => selectedTraits.Positive.add(n));
+      (data.selectedTraits.Negative || []).forEach(n => selectedTraits.Negative.add(n));
+      updateTraitsUI();
+    }
     
+    renderWeaponGrid();
+    renderWeaponSlots();
+    if (equippedWeapons[0]) {
+        renderWeaponSkills(equippedWeapons[0]);
+    }
+    
+    renderAbilityGrid();
+    renderAbilitySlots();
+    renderAbilitySkills();
+
     refreshCategoryDisplays();
     updateStats(); 
     return true;
@@ -2733,7 +5626,7 @@ function showGroup(groupId, color) {
   if (color) bg.style.backgroundColor = color;
   bg.style.backgroundPosition = 'center';
 
-  document.body.classList.add('hud-down');   
+  document.body.classList.add('hud-down');
 
   returnButton.classList.add('visible');
   infoPanel.classList.remove('visible');
@@ -2756,7 +5649,7 @@ returnButton.addEventListener('click', function () {
   uiGroup.classList.remove('hidden');
   returnButton.classList.remove('visible');
   infoPanel.classList.remove('visible');
-  document.body.classList.remove('hud-down');  
+  document.body.classList.remove('hud-down');
 });
 
 const sharedBgEl = document.querySelector('.SkillsBackground');
@@ -2839,10 +5732,10 @@ Object.entries(treeMap).forEach(([groupId, { viewport, tree, name }]) => {
   });
 
   window.addEventListener('mouseup', () => {
-  if (!isDragging) return;
-  isDragging = false;
-  viewport.style.cursor = 'grab';
-});
+    if (!isDragging) return;
+    isDragging = false;
+    viewport.style.cursor = 'grab';
+  });
 
   viewport.addEventListener('wheel', (e) => {
     if (document.getElementById(groupId).classList.contains('hidden')) return;
@@ -2879,86 +5772,85 @@ Object.entries(treeMap).forEach(([groupId, { viewport, tree, name }]) => {
     applyTransform();
   };
 
-let touchMode = null;
-let pinchStartDist = 0;
-let pinchStartZoom = 1;
-let pinchStartMid = { x: 0, y: 0 };
-let pinchStartDrag = { x: 0, y: 0 };
+  let touchMode = null;
+  let pinchStartDist = 0;
+  let pinchStartZoom = 1;
+  let pinchStartMid = { x: 0, y: 0 };
+  let pinchStartDrag = { x: 0, y: 0 };
 
-function touchDist(t1, t2) {
-  return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
-}
-function touchMid(t1, t2) {
-  return { x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 };
-}
-
-viewport.addEventListener('touchstart', (e) => {
-  if (e.target.closest('.skill-info-panel')) return;
-
-  if (e.touches.length === 1) {
-    touchMode = 'drag';
-    startX = e.touches[0].clientX - dragX;
-    startY = e.touches[0].clientY - dragY;
-  } else if (e.touches.length === 2) {
-    touchMode = 'pinch';
-    pinchStartDist = touchDist(e.touches[0], e.touches[1]);
-    pinchStartZoom = zoom;
-    pinchStartMid  = touchMid(e.touches[0], e.touches[1]);
-    pinchStartDrag = { x: dragX, y: dragY };
+  function touchDist(t1, t2) {
+    return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
   }
-}, { passive: false });
-
-viewport.addEventListener('touchmove', (e) => {
-  if (!touchMode) return;
-  e.preventDefault();
-
-  if (touchMode === 'drag' && e.touches.length === 1) {
-    const { maxX, maxY } = computeDragBounds();
-    const targetX = e.touches[0].clientX - startX;
-    const targetY = e.touches[0].clientY - startY;
-    dragX = Math.max(-maxX, Math.min(maxX, targetX));
-    dragY = Math.max(-maxY, Math.min(maxY, targetY));
-    applyTransform();
-
-  } else if (touchMode === 'pinch' && e.touches.length === 2) {
-    const dist = touchDist(e.touches[0], e.touches[1]);
-    const scale = dist / pinchStartDist;
-    let newZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, pinchStartZoom * scale));
-    if (newZoom === zoom) return;
-
-    const rect = viewport.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top  + rect.height / 2;
-    const mx = pinchStartMid.x - cx;
-    const my = pinchStartMid.y - cy;
-
-    const k = newZoom / pinchStartZoom;
-    dragX = mx - (mx - pinchStartDrag.x) * k;
-    dragY = my - (my - pinchStartDrag.y) * k;
-    zoom = newZoom;
-
-    const { maxX, maxY } = computeDragBounds();
-    dragX = Math.max(-maxX, Math.min(maxX, dragX));
-    dragY = Math.max(-maxY, Math.min(maxY, dragY));
-    applyTransform();
+  function touchMid(t1, t2) {
+    return { x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 };
   }
-}, { passive: false });
 
-viewport.addEventListener('touchend', (e) => {
-  if (e.touches.length === 0) {
+  viewport.addEventListener('touchstart', (e) => {
+    if (e.target.closest('.skill-info-panel')) return;
+
+    if (e.touches.length === 1) {
+      touchMode = 'drag';
+      startX = e.touches[0].clientX - dragX;
+      startY = e.touches[0].clientY - dragY;
+    } else if (e.touches.length === 2) {
+      touchMode = 'pinch';
+      pinchStartDist = touchDist(e.touches[0], e.touches[1]);
+      pinchStartZoom = zoom;
+      pinchStartMid  = touchMid(e.touches[0], e.touches[1]);
+      pinchStartDrag = { x: dragX, y: dragY };
+    }
+  }, { passive: false });
+
+  viewport.addEventListener('touchmove', (e) => {
+    if (!touchMode) return;
+    e.preventDefault();
+
+    if (touchMode === 'drag' && e.touches.length === 1) {
+      const { maxX, maxY } = computeDragBounds();
+      const targetX = e.touches[0].clientX - startX;
+      const targetY = e.touches[0].clientY - startY;
+      dragX = Math.max(-maxX, Math.min(maxX, targetX));
+      dragY = Math.max(-maxY, Math.min(maxY, targetY));
+      applyTransform();
+
+    } else if (touchMode === 'pinch' && e.touches.length === 2) {
+      const dist = touchDist(e.touches[0], e.touches[1]);
+      const scale = dist / pinchStartDist;
+      let newZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, pinchStartZoom * scale));
+      if (newZoom === zoom) return;
+
+      const rect = viewport.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top  + rect.height / 2;
+      const mx = pinchStartMid.x - cx;
+      const my = pinchStartMid.y - cy;
+
+      const k = newZoom / pinchStartZoom;
+      dragX = mx - (mx - pinchStartDrag.x) * k;
+      dragY = my - (my - pinchStartDrag.y) * k;
+      zoom = newZoom;
+
+      const { maxX, maxY } = computeDragBounds();
+      dragX = Math.max(-maxX, Math.min(maxX, dragX));
+      dragY = Math.max(-maxY, Math.min(maxY, dragY));
+      applyTransform();
+    }
+  }, { passive: false });
+
+  viewport.addEventListener('touchend', (e) => {
+    if (e.touches.length === 0) {
+      touchMode = null;
+    } else if (e.touches.length === 1 && touchMode === 'pinch') {
+      touchMode = 'drag';
+      startX = e.touches[0].clientX - dragX;
+      startY = e.touches[0].clientY - dragY;
+    }
+  });
+
+  viewport.addEventListener('touchcancel', () => {
     touchMode = null;
-  } else if (e.touches.length === 1 && touchMode === 'pinch') {
-    touchMode = 'drag';
-    startX = e.touches[0].clientX - dragX;
-    startY = e.touches[0].clientY - dragY;
-  }
+  });
 });
-
-viewport.addEventListener('touchcancel', () => {
-  touchMode = null;
-});
-});
-
 
 function collectPrerequisiteChain(groupName, targetId) {
   const groupData = skillsData[groupName];
@@ -3054,7 +5946,7 @@ function refreshInfoPanel(data, groupName, skillId) {
 
   const canAfford = skillPoints >= totalCost;
 
-  infoUnlockBtn.textContent = 'Unlock'
+  infoUnlockBtn.textContent = 'Unlock';
   infoUnlockBtn.disabled = !canAfford;
   infoUnlockBtn.style.opacity = canAfford ? '1' : '0.45';
   infoUnlockBtn.style.cursor = canAfford ? 'pointer' : 'not-allowed';
@@ -3115,7 +6007,14 @@ document.addEventListener('click', function (e) {
       uiInfoType.textContent = data.type;
       uiInfoName.textContent = data.name;
       uiInfoBranch.textContent = data.branch;
-      uiInfoDesc.textContent = data.desc;
+
+      if (data.type === "Auxilary Ability" && AuxiliaryAbilities[data.name]) {
+        const abilityData = AuxiliaryAbilities[data.name];
+        const mergedData = { ...data, ...abilityData };
+        uiInfoDesc.innerHTML = buildAbilityPreview(mergedData);
+      } else {
+        uiInfoDesc.innerHTML = data.desc || '';
+      }
 
       infoUnlockBtn.dataset.skill = skillId;
       infoUnlockBtn.dataset.group = groupName;
@@ -3146,14 +6045,26 @@ infoUnlockBtn.addEventListener('click', () => {
       return s.requirement.some(reqId => dependsOn(reqId, targetId, visited));
     }
 
-    function lockSkill(id) {
-  const k = `${groupName}:${id}`;
-  if (!unlockedSkills.has(k)) return;
-  unlockedSkills.delete(k);
-  const d = groupData[id];
-  if (d) skillPoints += d.cost;
-  setSkillVisualState(groupName, id, false);
-}
+        function lockSkill(id) {
+      const k = `${groupName}:${id}`;
+      if (!unlockedSkills.has(k)) return;
+      
+      const d = groupData[id];
+      if (d) {
+        skillPoints += d.cost;
+        
+        if (d.type === "Auxilary Ability") {
+          let eqIndex = equippedAbilities.indexOf(d.name);
+          if (eqIndex !== -1) {
+            equippedAbilities[eqIndex] = null;
+            renderAbilitySlots();
+          }
+        }
+      }
+      
+      unlockedSkills.delete(k);
+      setSkillVisualState(groupName, id, false);
+    }
 
     const toLock = new Set([skillId]);
     Object.keys(groupData).forEach(otherId => {
@@ -3166,7 +6077,7 @@ infoUnlockBtn.addEventListener('click', () => {
     skillPointDisplay.textContent = skillPoints;
     refreshInfoPanel(data, groupName, skillId);
     refreshCategoryDisplays();
-    updateStats(); 
+    updateStats();
     saveToLocal();
     return;
   }
@@ -3182,29 +6093,32 @@ infoUnlockBtn.addEventListener('click', () => {
     return;
   }
 
- chain.forEach(id => {
-  const k = `${groupName}:${id}`;
-  if (unlockedSkills.has(k)) return;
-  unlockedSkills.add(k);
-  skillPoints -= groupData[id].cost ?? 0;
-  setSkillVisualState(groupName, id, true);   // ✅
-});
+  chain.forEach(id => {
+    const k = `${groupName}:${id}`;
+    if (unlockedSkills.has(k)) return;
+    unlockedSkills.add(k);
+    skillPoints -= groupData[id].cost ?? 0;
+    setSkillVisualState(groupName, id, true);
+  });
 
-  skillPointDisplay.textContent = skillPoints;
+   skillPointDisplay.textContent = skillPoints;
   refreshInfoPanel(data, groupName, skillId);
   refreshCategoryDisplays();
   updateStats();
   saveToLocal();
+  
+  renderAbilityGrid(); 
 });
 
 const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 const ChangeBar = (TransSpeed, fillPercentage) => {
+  saveToLocal(); 
+
   gradeBarFill.style.transition = TransSpeed;
   gradeBarFill.style.width = `${fillPercentage}%`;
   skillPointDisplay.textContent = `${skillPoints}`;
-  refreshCurrentPanel(); 
-  saveToLocal();
+  refreshCurrentPanel();
 };
 
 const PromotionBar = async () => {
@@ -3226,7 +6140,7 @@ const DemotionBar = async () => {
 addXpBtn.addEventListener('click', () => {
   if (currentGrade === 1 && currentXP >= 3) return;
   currentXP += 1;
-  
+
   if (currentXP >= 3) {
     if (currentGrade > 1) {
       currentXP = 0;
@@ -3236,7 +6150,7 @@ addXpBtn.addEventListener('click', () => {
       } else {
         skillPoints += 1;
       }
-      
+
       PromotionBar();
     } else {
       skillPoints += 1;
@@ -3249,26 +6163,26 @@ addXpBtn.addEventListener('click', () => {
 });
 
 removeXpBtn.addEventListener('click', () => {
-      if (currentGrade === 9 && currentXP === 0) return;
-      if (skillPoints <= 0) return;
-      skillPoints -= 1
-      currentXP -= 1;
-      skillPointDisplay.textContent = `${skillPoints}`;
-      if (currentXP < 0) {
-        currentXP = 2;
-        if (currentOrigin === "Washed Up Fixer") {skillPoints -= 1}
-        currentGrade += 1;
-        if (currentGrade > 9) {
-          currentGrade = 9;
-          currentXP = 0;
-        } else {
-          DemotionBar();
-        }
-      } else {
-        ChangeBar("0.3s", (currentXP / 3) * 100);
-      }
-      saveToLocal();
-    });
+  if (currentGrade === 9 && currentXP === 0) return;
+  if (skillPoints <= 0) return;
+  skillPoints -= 1;
+  currentXP -= 1;
+  skillPointDisplay.textContent = `${skillPoints}`;
+  if (currentXP < 0) {
+    currentXP = 2;
+    if (currentOrigin === "Washed Up Fixer") { skillPoints -= 1; }
+    currentGrade += 1;
+    if (currentGrade > 9) {
+      currentGrade = 9;
+      currentXP = 0;
+    } else {
+      DemotionBar();
+    }
+  } else {
+    ChangeBar("0.3s", (currentXP / 3) * 100);
+  }
+  saveToLocal();
+});
 
 const sidePanelToggle = document.getElementById('sidePanelToggle');
 const sidePanel = document.getElementById('sidePanel');
@@ -3293,64 +6207,72 @@ window.addEventListener('keydown', (e) => {
 
 async function shareOrSaveBuild() {
   const btn = document.getElementById('shareBuildBtn');
+  if (!btn) return;
   const originalText = btn.textContent;
   btn.textContent = "Saving...";
 
-   try {
+  try {
+    if (!db) throw new Error('Supabase not initialized');
     let data, error;
 
     if (currentBuildId) {
-const res = await db.from('global_build').update({
-  currentgrade: currentGrade,
-  currentxp: currentXP,
-  skillpoints: skillPoints,
-  currentorigin: currentOrigin,
-  unlockedskills: Array.from(unlockedSkills),
-  selected_traits: {
-    Positive: Array.from(selectedTraits.Positive),
-    Negative: Array.from(selectedTraits.Negative)
-  },
-  build_name: document.getElementById('buildName').value,
-  build_description: document.getElementById('buildDescription').value,
-  updated_at: new Date().toISOString()
-}).eq('id', currentBuildId).select().single();
+      const res = await db.from('global_build').update({
+        currentgrade: currentGrade,
+        currentxp: currentXP,
+        skillpoints: skillPoints,
+        currentorigin: currentOrigin,
+        unlockedskills: Array.from(unlockedSkills),
+        selected_traits: {
+          Positive: Array.from(selectedTraits.Positive),
+          Negative: Array.from(selectedTraits.Negative)
+        },
+
+        equipped_weapons: equippedWeapons,
+        equipped_abilities: equippedAbilities,
+
+        build_name: document.getElementById('buildName')?.value ?? '',
+        build_description: document.getElementById('buildDescription')?.value ?? '',
+        updated_at: new Date().toISOString()
+      }).eq('id', currentBuildId).select().single();
       data = res.data; error = res.error;
       if (error) throw error;
     } else {
       const shortId = Math.random().toString(36).substring(2, 8);
-      
-      
-const response = await db.from('global_build').insert([
-  {
-    short_id: shortId,
-    currentgrade: currentGrade,
-    currentxp: currentXP,
-    skillpoints: skillPoints,
-    currentorigin: currentOrigin,
-    unlockedskills: Array.from(unlockedSkills),
-    selected_traits: {
-      Positive: Array.from(selectedTraits.Positive),
-      Negative: Array.from(selectedTraits.Negative)
-    },
-    build_name: document.getElementById('buildName').value,
-    build_description: document.getElementById('buildDescription').value
-  }
-]).select().single();
-      
+      const response = await db.from('global_build').insert([
+        {
+          short_id: shortId,
+          currentgrade: currentGrade,
+          currentxp: currentXP,
+          skillpoints: skillPoints,
+          currentorigin: currentOrigin,
+          unlockedskills: Array.from(unlockedSkills),
+          selected_traits: {
+            Positive: Array.from(selectedTraits.Positive),
+            Negative: Array.from(selectedTraits.Negative)
+          },
+
+          equipped_weapons: equippedWeapons,
+          equipped_abilities: equippedAbilities,
+
+          build_name: document.getElementById('buildName')?.value ?? '',
+          build_description: document.getElementById('buildDescription')?.value ?? ''
+        }
+      ]).select().single();
+
       data = response.data;
       error = response.error;
       if (error) throw error;
     }
-    
+
     currentBuildId = data.id;
-    const urlId = data.short_id || data.id; 
+    const urlId = data.short_id || data.id;
     const newUrl = `${location.origin}${location.pathname}?b=${urlId}`;
     window.history.replaceState({ path: newUrl }, '', newUrl);
 
     await navigator.clipboard.writeText(newUrl);
     btn.textContent = 'Link Copied!';
     btn.classList.add('copied');
-    
+
   } catch (e) {
     console.error(e);
     btn.textContent = "Error!";
@@ -3360,16 +6282,17 @@ const response = await db.from('global_build').insert([
 }
 
 async function loadBuildFromDB() {
+  if (!db) return false;
   const urlParams = new URLSearchParams(window.location.search);
-  const shortId = urlParams.get('b') || urlParams.get('build_id'); 
-  
+  const shortId = urlParams.get('b') || urlParams.get('build_id');
+
   if (!shortId) return false;
 
   try {
     const isUuid = shortId.length > 20;
     const query = db.from('global_build').select('*');
-    
-    const { data, error } = isUuid 
+
+    const { data, error } = isUuid
       ? await query.eq('id', shortId).single()
       : await query.eq('short_id', shortId).single();
 
@@ -3381,13 +6304,13 @@ async function loadBuildFromDB() {
     currentXP = data.currentxp;
     skillPoints = data.skillpoints;
     currentOrigin = data.currentorigin || "Backstreets";
-    
+
     selectedOriginText.textContent = currentOrigin;
 
-const nameEl = document.getElementById('buildName');
-if (nameEl) nameEl.value = data.build_name ?? '';
-const descEl = document.getElementById('buildDescription');
-if (descEl) descEl.value = data.build_description ?? '';
+    const nameEl = document.getElementById('buildName');
+    if (nameEl) nameEl.value = data.build_name ?? '';
+    const descEl = document.getElementById('buildDescription');
+    if (descEl) descEl.value = data.build_description ?? '';
 
     unlockedSkills.clear();
     if (data.unlockedskills) {
@@ -3402,18 +6325,43 @@ if (descEl) descEl.value = data.build_description ?? '';
     }
     updateTraitsUI();
 
+        if (data.equipped_weapons) {
+      equippedWeapons[0] = data.equipped_weapons[0] || null;
+      equippedWeapons[1] = data.equipped_weapons[1] || null;
+    }
+    if (data.equipped_abilities) {
+      for (let i = 0; i < 4; i++) {
+        equippedAbilities[i] = data.equipped_abilities[i] || null;
+      }
+    }
+
     gradeDisplay.textContent = `Grade ${currentGrade}`;
     skillPointDisplay.textContent = skillPoints;
     gradeBarFill.style.transition = '0s';
     gradeBarFill.style.width = `${(currentXP / 3) * 100}%`;
 
     unlockedSkills.forEach(key => {
-  const [group, id] = key.split(':');
-  setSkillVisualState(group, id, true);
-});
+      const [group, id] = key.split(':');
+      setSkillVisualState(group, id, true);
+    });
+
+    renderWeaponGrid();
+    renderWeaponSlots();
+     if (equippedWeapons[0]) {
+        renderWeaponSkills(equippedWeapons[0]);
+    } else if (equippedWeapons[1]) {
+        renderWeaponSkills(equippedWeapons[1]);
+    } else {
+        document.getElementById('weaponSkillsContainer').innerHTML = '';
+        document.getElementById('weaponSkillInfoContainer').classList.remove('active');
+    }
+    
+    renderAbilityGrid();
+    renderAbilitySlots();
+    renderAbilitySkills();
 
     refreshCategoryDisplays();
-    updateStats(); 
+    updateStats();
     saveToLocal();
     return true;
   } catch (e) {
@@ -3423,18 +6371,30 @@ if (descEl) descEl.value = data.build_description ?? '';
 }
 
 const shareBuildBtn = document.getElementById('shareBuildBtn');
-shareBuildBtn.replaceWith(shareBuildBtn.cloneNode(true));
-document.getElementById('shareBuildBtn').addEventListener('click', shareOrSaveBuild);
+if (shareBuildBtn) {
+  shareBuildBtn.replaceWith(shareBuildBtn.cloneNode(true));
+  document.getElementById('shareBuildBtn').addEventListener('click', shareOrSaveBuild);
+}
 
 const newBuildBtn = document.getElementById('newBuildBtn');
-newBuildBtn.replaceWith(newBuildBtn.cloneNode(true)); 
-document.getElementById('newBuildBtn').addEventListener('click', () => {
+if (newBuildBtn) {
+  newBuildBtn.replaceWith(newBuildBtn.cloneNode(true));
+  document.getElementById('newBuildBtn').addEventListener('click', () => {
     currentBuildId = null;
     currentGrade = 9;
     currentXP = 0;
     skillPoints = 0;
     currentOrigin = "Backstreets";
-    document.getElementById('buildDescription').value = '';
+
+    equippedWeapons[0] = null;
+    equippedWeapons[1] = null;
+    equippedAbilities.fill(null); 
+
+    const nameEl = document.getElementById('buildName');
+    if (nameEl) nameEl.value = '';
+
+    const descEl = document.getElementById('buildDescription');
+    if (descEl) descEl.value = '';
     selectedOriginText.textContent = currentOrigin;
     unlockedSkills.clear();
     localStorage.removeItem('purgatorio_build');
@@ -3450,16 +6410,101 @@ document.getElementById('newBuildBtn').addEventListener('click', () => {
     selectedTraits.Negative.clear();
     updateTraitsUI();
     refreshCategoryDisplays();
-    updateStats(); 
+    updateStats();
     infoPanel.classList.remove('visible');
     document.querySelectorAll('.SkillNodeWrapper').forEach(n => n.classList.remove('selected'));
 
     const newUrl = `${location.origin}${location.pathname}`;
     window.history.replaceState({ path: newUrl }, '', newUrl);
-});
 
+        renderWeaponGrid();
+    renderWeaponSlots();
+    document.getElementById('weaponSkillsContainer').innerHTML = '';
+    document.getElementById('weaponSkillInfoContainer').classList.remove('active');
+    
+    renderAbilityGrid();
+    renderAbilitySlots();
+    renderAbilitySkills();
+    document.getElementById('abilitySkillInfoContainer').classList.remove('active');
+  });
+}
 
-// TRAITS 
+function buildAbilityPreview(skill) {
+  if (!skill.Coins) {
+    const fallbackDesc = (skill.desc || skill.Description || '').replace(/\n/g, '<br>');
+    return `<div class="function-text">${fallbackDesc}</div>`;
+  }
+
+    let html = '';
+
+    if (skill.Attributes && skill.Attributes.length > 0) {
+    html += `<div class="attr-container">`;
+    skill.Attributes.forEach(attr => {
+      const color = (typeof Attributes !== 'undefined' && Attributes[attr]) || "#dd0101";
+      html += `<div class="attr-tag" style="color: ${color};">[${attr}]</div>`;
+    });
+    html += `</div>`;
+  }
+
+  const descText = (skill.Description || skill.desc || '').replace(/\n/g, '<br>');
+  if (descText) {
+    html += `<div class="function-text" style="color:#fff; margin-bottom: 10px;">${descText}</div>`;
+  }
+
+  html += `<div class="ability-details">`;
+
+  for (const [coinName, coinData] of Object.entries(skill.Coins)) {
+
+    let formattedFunction = (coinData.Function || '').replace(/\n/g, '<br>');
+
+    formattedFunction = formattedFunction.replace(/\[(.*?)\]/g, (match, eventName) => {
+      const color = (typeof Events !== 'undefined' && Events[eventName]) || "#ffffff";
+      return `<span style="color: ${color};">[${eventName}]</span>`;
+    });
+
+    if (typeof Statuses !== 'undefined') {
+      const statusWords = Object.keys(Statuses).join('|');
+      if (statusWords.length > 0) {
+        const statusRegex = new RegExp(`\\b(${statusWords})\\b`, 'g');
+        formattedFunction = formattedFunction.replace(statusRegex, (match) => {
+          const color = Statuses[match] || "#fff";
+          return `<span style="color: ${color}; text-decoration: underline;">${match}</span>`;
+        });
+      }
+    }
+
+    html += `
+        <div class="coin-row">
+          <div class="coin-icons">
+            <div class="coin-main-icon">${coinName}</div>
+            ${(() => {
+              const isUnclashable = (skill.Attributes && skill.Attributes.includes('Unclashable')) || coinData.ClashPower === 0;
+              const isUnbreakable = skill.Attributes && skill.Attributes.includes('Unbreakable');
+
+              if (isUnclashable) {
+                return `<div class="coin-power-icon" style="background-image: url('NoCoinPower.png');"></div>`;
+              } 
+              else if (isUnbreakable) {
+                return `<div class="coin-power-icon" style="background-image: url('UnbreakableCoinPower.png'); color: #ff0000;">${coinData.CoinPower}</div>`;
+              } 
+              else {
+                return `<div class="coin-power-icon">${coinData.CoinPower}</div>`;
+              }
+            })()}
+          </div>
+          
+          <div class="coin-data">
+            <div class="function-text">${formattedFunction} <span class="mult-dmg base-dmg-text">(${coinData.BaseDamage} Base DMG)</span> <span class="mult-dmg">(${coinData.DamageRange}) </span><span class="mult-stagger">(${coinData.StaggerMult.toFixed(1)}x)</span> <span class="mult-flinch">(${coinData.FlinchMult.toFixed(1)}x)</span> </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  html += `</div>`;
+  return html;
+}
+
 const traitsSelectContainer = document.getElementById('traitsSelect');
 const toggleTraitsBtn = document.getElementById('toggleTraitsBtn');
 const traitsListPositive = document.getElementById('traitsListPositive');
@@ -3471,38 +6516,58 @@ const selectedTraits = {
   Negative: new Set()
 };
 
-
 const traitsToggleBtn = document.getElementById('traitsToggleBtn');
+
+function isTraitBlocked(name) {
+  const allSelected = [
+    ...selectedTraits.Positive,
+    ...selectedTraits.Negative
+  ];
+
+  for (const selName of allSelected) {
+    const selData = Traits.Positive[selName] || Traits.Negative[selName];
+    if (!selData?.Locks) continue;
+    if (selData.Locks.includes(name)) return true;
+  }
+  return false;
+}
 
 function createTraitRow(name, data, isPositive) {
   const row = document.createElement('div');
   row.className = 'trait-row';
   row.dataset.name = name;
   row.dataset.positive = isPositive;
-  
+
   const costEl = document.createElement('div');
   costEl.className = `trait-cost ${isPositive ? 'positive' : 'negative'}`;
   costEl.textContent = isPositive ? `-${data.Cost}` : `+${data.Cost}`;
-  
+
   const nameEl = document.createElement('div');
   nameEl.className = 'trait-name';
   nameEl.textContent = name;
-  
+
   row.appendChild(costEl);
   row.appendChild(nameEl);
 
   row.addEventListener('click', () => {
+    if (isTraitBlocked(name)) return;
     if (isPositive) {
       selectedTraits.Positive.add(name);
     } else {
       selectedTraits.Negative.add(name);
     }
     updateTraitsUI();
+    saveToLocal();
   });
 
-row.addEventListener('mouseenter', (e) => showTraitTooltip(e, name, data, isPositive));
-row.addEventListener('mousemove',  (e) => positionTraitTooltip(e));
-row.addEventListener('mouseleave', hideTraitTooltip);
+  if (isTraitBlocked(name)) {
+    row.classList.add('trait-blocked');
+    row.title = 'Locked by a selected trait';
+  }
+
+  row.addEventListener('mouseenter', (e) => showTraitTooltip(e, name, data, isPositive));
+  row.addEventListener('mousemove',  (e) => positionTraitTooltip(e));
+  row.addEventListener('mouseleave', hideTraitTooltip);
 
   return row;
 }
@@ -3512,10 +6577,8 @@ function syncTraitsToggleLabel() {
   traitsToggleBtn.textContent = isOpen ? 'Finish' : 'Edit Traits';
 }
 
-toggleTraitsBtn.addEventListener('click', (e) => {
-  if (traitsSelectContainer.classList.contains('open')) {
-    return;
-  }
+toggleTraitsBtn.addEventListener('click', () => {
+  if (traitsSelectContainer.classList.contains('open')) return;
   traitsSelectContainer.classList.add('open');
   syncTraitsToggleLabel();
   updateTraitsUI();
@@ -3552,11 +6615,12 @@ function createSelectedTraitMini(name, data, isPositive) {
       selectedTraits.Negative.delete(name);
     }
     updateTraitsUI();
+    saveToLocal();
   });
 
-row.addEventListener('mouseenter', (e) => showTraitTooltip(e, name, data, isPositive));
-row.addEventListener('mousemove',  (e) => positionTraitTooltip(e));
-row.addEventListener('mouseleave', hideTraitTooltip);
+  row.addEventListener('mouseenter', (e) => showTraitTooltip(e, name, data, isPositive));
+  row.addEventListener('mousemove',  (e) => positionTraitTooltip(e));
+  row.addEventListener('mouseleave', hideTraitTooltip);
 
   return row;
 }
@@ -3578,7 +6642,10 @@ function updateTraitPointsDisplay() {
 }
 
 const traitTooltipEl = document.getElementById('traitTooltip');
-document.body.appendChild(document.getElementById('traitTooltip'));
+if (traitTooltipEl && traitTooltipEl.parentElement !== document.body) {
+  document.body.appendChild(traitTooltipEl);
+}
+
 function positionTraitTooltip(e) {
   const pad = 14;
   const rect = traitTooltipEl.getBoundingClientRect();
@@ -3625,7 +6692,7 @@ function hideTraitTooltip() {
 }
 
 function updateTraitsUI() {
-    hideTraitTooltip(); 
+  hideTraitTooltip();
   traitsListPositive.innerHTML = '';
   traitsListNegative.innerHTML = '';
   selectedTraitsContainer.innerHTML = '';
@@ -3645,17 +6712,17 @@ function updateTraitsUI() {
   selectedTraits.Positive.forEach(name => {
     selectedTraitsContainer.appendChild(createSelectedTraitMini(name, Traits.Positive[name], true));
   });
-  
+
   selectedTraits.Negative.forEach(name => {
     selectedTraitsContainer.appendChild(createSelectedTraitMini(name, Traits.Negative[name], false));
   });
-    updateTraitPointsDisplay();
+  updateTraitPointsDisplay();
 }
 
 updateTraitsUI();
 
 document.getElementById('buildName')?.addEventListener('input', saveToLocal);
-document.getElementById('buildDescription').addEventListener('input', saveToLocal);
+document.getElementById('buildDescription')?.addEventListener('input', saveToLocal);
 
 const panelTabs = document.querySelectorAll('.panel-tab');
 const tabContents = {
@@ -3677,8 +6744,6 @@ panelTabs.forEach(btn => {
   btn.addEventListener('click', () => setPanelTab(btn.dataset.tab));
 });
 
-
-// Equipment sub-tabs (Still working on it)
 const equipSubBtns = document.querySelectorAll('.equip-sub-btn');
 const equipSubPanels = {
   weapon:    document.getElementById('equip-tab-weapon'),
@@ -3700,10 +6765,559 @@ equipSubBtns.forEach(btn => {
   btn.addEventListener('click', () => setEquipSubTab(btn.dataset.equipTab));
 });
 
+//  WEAPONS 
+const weaponGrid = document.getElementById('weaponGrid');
+const weaponTooltip = document.getElementById('weaponTooltip');
+const weaponSlot1 = document.getElementById('WeaponSlot1');
+const weaponSlot2 = document.getElementById('WeaponSlot2');
+
+const equippedWeapons = [null, null];
+let selectedWeapon = null;
+let primaryWeaponSlot = 0; 
+
+function buildWeaponTooltip(name) {
+  const w = Weapons[name];
+  if (!w) { if (weaponTooltip) weaponTooltip.style.display = 'none'; return; }
+  if (!weaponTooltip) return;
+  weaponTooltip.innerHTML = `
+    <div class="wt-Icon"></div>
+    <div class="wt-title">${name}</div>
+    <div class="wt-desc">${w.Description}</div>
+    <div class="wt-stat-label">BASE DMG</div>
+    <div class="wt-stat">${w.BaseDamage}</div>
+  `;
+  weaponTooltip.style.display = 'block';
+}
+
+function unequipWeapon(slotIndex) {
+  const weaponName = equippedWeapons[slotIndex];
+  if (!weaponName) return;
+
+  equippedWeapons[slotIndex] = null;
+
+  if (equippedWeapons[0] === weaponName) equippedWeapons[0] = null;
+  if (equippedWeapons[1] === weaponName) equippedWeapons[1] = null;
+
+  renderWeaponSlots();
+  saveToLocal();
+}
+
+function buildWeaponSkillInfo(skillName, skillData, container, preferAuxiliary = true) {
+   const extendedData = preferAuxiliary
+    ? (AuxiliaryAbilities[skillName] || skillData)
+    : skillData;
+
+  let html = ``;
+
+  if (extendedData.Attributes && extendedData.Attributes.length > 0) {
+    const attrText = extendedData.Attributes.join(', ');
+    html += `<div class="skill-attributes" style="color: #c7872e; font-weight: bold; margin-bottom: 5px; font-size: 20px;">[${attrText}]</div>`;
+  }
+
+  const descText = extendedData.Description || extendedData.desc || '';
+  if (descText) {
+    html += `<div class="function-text" style="color:#fff; margin-bottom: 10px;">${descText}</div>`;
+  }
+
+  if (extendedData.Coins) {
+    html += `<div class="ability-details">`;
+
+    for (const [coinName, coinData] of Object.entries(extendedData.Coins)) {
+      let formattedFunction = coinData.Function || '';
+
+      formattedFunction = formattedFunction.replace(/\[(.*?)\]/g, (match, eventName) => {
+        const color = (typeof Events !== 'undefined' && Events[eventName]) || "#ffffff";
+        return `<span style="color: ${color};">[${eventName}]</span>`;
+      });
+
+      if (typeof Statuses !== 'undefined') {
+        const statusWords = Object.keys(Statuses)
+          .map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) 
+          .join('|');
+        if (statusWords.length > 0) {
+          const statusRegex = new RegExp(`\\b(${statusWords})\\b`, 'g');
+          formattedFunction = formattedFunction.replace(statusRegex, (match) => {
+            const color = Statuses[match] || "#fff";
+            return `<span style="color: ${color}; text-decoration: underline;">${match}</span>`;
+          });
+        }
+      }
+
+            formattedFunction = formattedFunction.replace(/\n/g, '<br>');
+
+      const power    = coinData.CoinPower   ?? '-';
+      const base     = coinData.BaseDamage  ?? '-';
+      const range    = coinData.DamageRange ?? '-';
+      const stagger  = Number(coinData.StaggerMult ?? 1).toFixed(1);
+      const flinch   = Number(coinData.FlinchMult  ?? 1).toFixed(1);
+
+      const isUnclashable = (extendedData.Attributes && extendedData.Attributes.includes('Unclashable')) || coinData.ClashPower === 0;
+      const isUnbreakable = extendedData.Attributes && extendedData.Attributes.includes('Unbreakable');
+
+      const powerIcon = isUnclashable
+        ? `<div class="coin-power-icon" style="background-image: url('NoCoinPower.png');"></div>`
+        : isUnbreakable
+          ? `<div class="coin-power-icon" style="background-image: url('UnbreakableCoinPower.png'); color: #ff0000;">${power}</div>`
+          : `<div class="coin-power-icon">${power}</div>`;
+
+let statsHtml = '';
+      if (!isUnclashable) {
+        statsHtml = `
+          <span class="mult-dmg">(${range})</span>
+          <span class="mult-stagger">(${stagger}x)</span>
+          <span class="mult-flinch">(${flinch}x)</span>
+        `;
+      }
+
+            html += `
+                <div class="coin-row">
+          <div class="coin-icons">
+            ${powerIcon}
+            <div class="coin-main-icon">${coinName}</div>
+          </div>
+          <div class="coin-data">
+            <div class="function-text">${formattedFunction}
+              ${statsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    html += `</div>`;
+  } else {
+    html += `<div class="function-text" style="color:red;">No coin data found for this skill.</div>`;
+  }
+
+  container.innerHTML = html;
+}
+
+function renderWeaponSkills(weaponName) {
+  const container = document.getElementById('weaponSkillsContainer');
+  const infoContainer = document.getElementById('weaponSkillInfoContainer');
+  if (!container || !infoContainer) return;
+
+  container.innerHTML = '';
+  infoContainer.classList.remove('active');
+
+  if (!weaponName) return;
+
+  const weapon = Weapons[weaponName];
+  if (!weapon || !weapon.Skills) return;
+
+  Object.keys(weapon.Skills).forEach((skillName) => {
+    const skillSlot = document.createElement('div');
+    skillSlot.className = 'weapon-skill-slot';
+
+    const nameLabel = document.createElement('div');
+    nameLabel.className = 'weapon-skill-name';
+    nameLabel.textContent = skillName;
+
+    const icon = document.createElement('div');
+    icon.className = 'weapon-skill-icon';
+    const skillIcon = weapon.Skills[skillName].Icon || 'Skill-Icons/PlaceHolder.png';
+    icon.style.backgroundImage = `url('${skillIcon}')`;
+
+    skillSlot.appendChild(nameLabel);
+    skillSlot.appendChild(icon);
+
+    skillSlot.addEventListener('click', () => {
+  document.querySelectorAll('.weapon-skill-slot').forEach(el => el.classList.remove('selected'));
+  skillSlot.classList.add('selected');
+
+  const currentSkillData = Weapons[weaponName].Skills[skillName];
+  buildWeaponSkillInfo(skillName, currentSkillData, infoContainer, false); 
+
+  infoContainer.classList.add('active');
+});
+
+    container.appendChild(skillSlot);
+  });
+}
+
+
+function renderWeaponSlots() {
+  const slot1Name = equippedWeapons[0];
+  const slot2Name = equippedWeapons[1];
+  const isTwoSlot = slot1Name && slot1Name === slot2Name;
+
+  [weaponSlot1, weaponSlot2].forEach((slotEl, i) => {
+    if (!slotEl) return;
+    const name = equippedWeapons[i];
+    slotEl.innerHTML = '';
+    slotEl.classList.remove('linked-slot');
+    slotEl.style.borderColor = (selectedWeapon && !name) ? '#c7872e' : '#402e1e';
+
+
+
+    const w = Weapons[name];
+    if (!w) return;
+
+    const isLinked = isTwoSlot && i !== primaryWeaponSlot;
+
+    if (isLinked) {
+      slotEl.classList.add('linked-slot');
+    }
+
+    const content = document.createElement('div');
+    content.className = 'slot-equipped-content';
+
+    content.innerHTML = `
+      <div>
+        <div class="slot-header">
+          <span>WEAPON ${i + 1} // ${name}</span>
+        </div>
+        <div class="slot-grade"><span style="color: ${GradeColors[w.Grade] || '#7b6948'}">GRADE ${w.Grade}</span></div>
+      </div>
+      <div class="slot-icon-row">
+        <div class="slot-icon" style="background-image: url('${w.Icon}');"></div>
+      </div>
+    `;
+
+    if (!isLinked) {
+      const btn = document.createElement('button');
+      btn.className = 'weapon-slot-unequip';
+      btn.textContent = 'UNEQUIP';
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        unequipWeapon(i);
+      });
+      content.appendChild(btn);
+    }
+
+    slotEl.appendChild(content);
+  });
+
+  document.querySelectorAll('.weapon-card').forEach(card => {
+    const n = card.dataset.weapon;
+    const isEquipped = equippedWeapons.includes(n);
+    card.classList.toggle('equipped', isEquipped);
+    card.classList.toggle('selected', n === selectedWeapon);
+  });
+}
+
+function selectWeapon(name) {
+  selectedWeapon = (selectedWeapon === name) ? null : name;
+
+  renderWeaponGrid();
+  renderWeaponSlots();
+  renderWeaponSkills(selectedWeapon);
+}
+
+function renderWeaponGrid() {
+  if (!weaponGrid) return;
+  weaponGrid.innerHTML = '';
+
+  const grades = [...new Set(Object.values(Weapons).map(w => w.Grade))]
+    .sort((a, b) => b - a);
+
+  grades.forEach(grade => {
+    const header = document.createElement('div');
+    header.className = 'weapon-grade-section';
+    header.textContent = `Grade ${grade}`;
+    weaponGrid.appendChild(header);
+
+    Object.entries(Weapons).forEach(([name, w]) => {
+      if (w.Grade !== grade) return;
+
+      const card = document.createElement('div');
+      card.className = 'weapon-card';
+      card.dataset.weapon = name;
+
+      const nameEl = document.createElement('div');
+      nameEl.className = 'weapon-name';
+      nameEl.textContent = name;
+
+      const iconEl = document.createElement('div');
+      iconEl.className = 'weapon-icon';
+      iconEl.style.backgroundImage = `url('${w.Icon}')`;
+
+      const gradeEl = document.createElement('div');
+      gradeEl.className = 'weapon-grade';
+      gradeEl.textContent = `Grade ${w.Grade}`;
+      gradeEl.style.color = GradeColors[w.Grade] || "#c4c4c4";
+
+      const slotsEl = document.createElement('div');
+      slotsEl.className = 'weapon-slots';
+      slotsEl.textContent = `${w.Slots} Slots`;
+
+      card.append(iconEl, nameEl, gradeEl, slotsEl);
+
+      card.addEventListener('mouseenter', () => buildWeaponTooltip(name));
+      card.addEventListener('click', () => selectWeapon(name));
+
+      weaponGrid.appendChild(card);
+    });
+  });
+
+  renderWeaponSlots();
+}
+
+if (weaponSlot1 && weaponSlot2) {
+  [weaponSlot1, weaponSlot2].forEach((slotEl, i) => {
+    slotEl.addEventListener('click', (e) => {
+      if (e.target.closest('.weapon-slot-unequip')) return;
+      if (slotEl.classList.contains('linked-slot')) return;
+
+      if (equippedWeapons[i]) {
+        selectedWeapon = (selectedWeapon === equippedWeapons[i]) ? null : equippedWeapons[i];
+        renderWeaponGrid();
+        renderWeaponSlots();
+        renderWeaponSkills(selectedWeapon);
+        return; 
+      }
+
+      if (selectedWeapon) {
+        const w = Weapons[selectedWeapon];
+
+        if (w.Slots === 2) {
+          equippedWeapons[0] = selectedWeapon;
+          equippedWeapons[1] = selectedWeapon;
+          primaryWeaponSlot = i; 
+        } else {
+          const prev = equippedWeapons.indexOf(selectedWeapon);
+          if (prev !== -1) equippedWeapons[prev] = null;
+          equippedWeapons[i] = selectedWeapon;
+          primaryWeaponSlot = i; 
+        }
+
+        selectedWeapon = null;
+        renderWeaponSlots();
+        renderWeaponGrid();
+        saveToLocal();
+        return;
+      }
+    });
+  });
+}
+
+renderWeaponGrid();
+
+// ABILITIES THAT I HATE
+const abilityGrid = document.getElementById('abilityGrid');
+const abilityTooltip = document.getElementById('abilityTooltip');
+const abilitySlot1 = document.getElementById('AbilitySlot1');
+const abilitySlot2 = document.getElementById('AbilitySlot2');
+const abilitySlot3 = document.getElementById('AbilitySlot3');
+const abilitySlot4 = document.getElementById('AbilitySlot4');
+const abilitySkillsEl = document.getElementById('abilitySkillsContainer');
+const abilitySkillInfoEl = document.getElementById('abilitySkillInfoContainer');
+
+const equippedAbilities = [null, null, null, null];
+let selectedAbility = null;
+
+function buildAbilityTooltip(name) {
+  const a = Abilities[name];
+  if (!a) { if (abilityTooltip) abilityTooltip.style.display = 'none'; return; }
+  if (!abilityTooltip) return;
+  abilityTooltip.innerHTML = `
+    <div class="wt-Icon"></div>
+    <div class="wt-title">${name}</div>
+    <div class="wt-desc">${a.Description}</div>
+    <div class="wt-stat-label">TIER</div>
+    <div class="wt-stat">${a.Grade ?? '-'}</div>
+  `;
+  abilityTooltip.style.display = 'block';
+}
+
+function isAbilityUnlocked(abilityName) {
+  for (const key of unlockedSkills) {
+    const [group, id] = key.split(':');
+    const skillData = skillsData[group]?.[id];
+    
+    if (skillData && skillData.name.trim().toLowerCase() === abilityName.trim().toLowerCase()) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function renderAbilityGrid() {
+  if (!abilityGrid) return;
+  abilityGrid.innerHTML = '';
+
+  Object.entries(AuxiliaryAbilities).forEach(([name, a]) => {
+    
+    if (!isAbilityUnlocked(name)) return; 
+
+    if (equippedAbilities.includes(name)) return; 
+
+    const card = document.createElement('div');
+    card.className = 'ability-card'; 
+    card.dataset.ability = name;
+
+    const nameEl = document.createElement('div');
+    nameEl.className = 'weapon-name';
+    nameEl.textContent = name;
+
+    const iconEl = document.createElement('div');
+    iconEl.className = 'weapon-icon';
+    iconEl.style.backgroundImage = `url('${a.Icon}')`;
+
+    card.append(iconEl, nameEl); 
+    
+    card.addEventListener('mouseenter', () => buildAbilityTooltip(name));
+    card.addEventListener('click', () => selectAbility(name));
+
+    abilityGrid.appendChild(card);
+  });
+
+  renderAbilitySlots();
+}
+
+function renderAbilitySlots() {
+  [abilitySlot1, abilitySlot2, abilitySlot3, abilitySlot4].forEach((slotEl, i) => {
+    if (!slotEl) return;
+    const name = equippedAbilities[i];
+    slotEl.innerHTML = '';
+    slotEl.classList.remove('linked-slot');
+    slotEl.style.borderColor = (selectedAbility && !name) ? '#c7872e' : '#402e1e';
+
+
+
+    const a = AuxiliaryAbilities[name];
+    if (!a) return;
+
+    const content = document.createElement('div');
+    content.className = 'slot-equipped-content';
+    content.innerHTML = `
+      <div>
+        <div class="slot-header"><span>${name}</span></div>
+      </div>
+      <div class="slot-icon-row">
+        <div class="slot-icon" style="background-image:url('${a.Icon}');"></div>
+      </div>
+    `;
+
+        const btn = document.createElement('button');
+    btn.className = 'weapon-slot-unequip';
+    btn.textContent = 'UNEQUIP';
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      equippedAbilities[i] = null;
+      
+      renderAbilitySkills(null); 
+      
+      renderAbilitySlots();
+      renderAbilityGrid();
+      saveToLocal();
+    });
+    content.appendChild(btn);
+    slotEl.appendChild(content);
+  });
+}
+
+function selectAbility(name) {
+  const idx = equippedAbilities.indexOf(name);
+  if (idx !== -1) {
+    equippedAbilities[idx] = null;
+    selectedAbility = null;
+    renderAbilitySlots();
+    renderAbilityGrid();
+    renderAbilitySkills();
+    abilitySkillInfoEl.classList.remove('active');
+    saveToLocal();
+    return;
+  }
+
+  selectedAbility = (selectedAbility === name) ? null : name;
+  renderAbilityGrid();
+  renderAbilitySlots();
+  
+  if (selectedAbility) {
+    const ability = AuxiliaryAbilities[selectedAbility];
+    buildWeaponSkillInfo(selectedAbility, ability, abilitySkillInfoEl);
+    abilitySkillInfoEl.classList.add('active');
+  } else {
+    abilitySkillInfoEl.classList.remove('active');
+  }
+}
+
+function buildWeaponSkillInfo(skillName, skillData, container) {
+  const extendedData = AuxiliaryAbilities[skillName] || skillData;
+  
+  let html = ''; 
+  
+  html += buildAbilityPreview(extendedData);
+
+  container.innerHTML = html;
+}
+
+function renderAbilitySkills() {
+  if (!abilitySkillsEl || !abilitySkillInfoEl) return;
+  abilitySkillsEl.innerHTML = '';
+  
+  equippedAbilities.forEach((name) => {
+    if (!name) return;
+    const ability = AuxiliaryAbilities[name];
+    if (!ability) return;
+
+    const slot = document.createElement('div');
+    slot.className = 'weapon-skill-slot';
+
+    const label = document.createElement('div');
+    label.className = 'weapon-skill-name';
+    label.textContent = name;
+
+    const icon = document.createElement('div');
+    icon.className = 'weapon-skill-icon';
+    icon.style.backgroundImage = `url('${ability.Icon || 'Skill-Icons/PlaceHolder.png'}')`;
+
+    slot.append(label, icon);
+    
+    slot.addEventListener('click', () => {
+      document.querySelectorAll('#abilitySkillsContainer .weapon-skill-slot')
+        .forEach(el => el.classList.remove('selected'));
+      slot.classList.add('selected');
+      
+      buildWeaponSkillInfo(name, ability, abilitySkillInfoEl);
+      abilitySkillInfoEl.classList.add('active');
+    });
+    
+    abilitySkillsEl.appendChild(slot);
+  });
+}
+
+if (abilitySlot1 && abilitySlot2 && abilitySlot3 && abilitySlot4) {
+  [abilitySlot1, abilitySlot2, abilitySlot3, abilitySlot4].forEach((slotEl, i) => {
+    slotEl.addEventListener('click', (e) => {
+      if (e.target.closest('.weapon-slot-unequip')) return;
+      
+      if (equippedAbilities[i]) {
+        const ability = AuxiliaryAbilities[equippedAbilities[i]];
+        buildWeaponSkillInfo(equippedAbilities[i], ability, abilitySkillInfoEl);
+        abilitySkillInfoEl.classList.add('active');
+        
+        if (selectedAbility) {
+          selectedAbility = null;
+          renderAbilityGrid();
+          renderAbilitySlots();
+        }
+        return;
+      }
+      
+      if (selectedAbility) {
+        const prev = equippedAbilities.indexOf(selectedAbility);
+        if (prev !== -1) equippedAbilities[prev] = null;
+        
+        equippedAbilities[i] = selectedAbility;
+        selectedAbility = null;
+        
+        renderAbilitySlots();
+        renderAbilityGrid();
+        renderAbilitySkills();
+        abilitySkillInfoEl.classList.remove('active');
+        saveToLocal();
+        return;
+      }
+    });
+  });
+}
+
+renderAbilityGrid();
+
 
 (async () => {
   const loadedFromDB = await loadBuildFromDB();
-  
   if (!loadedFromDB) {
     loadFromLocal();
   }
