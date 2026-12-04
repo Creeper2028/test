@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="https://fonts.googleapis.com/css2?family=Denk+One&display=swap" rel="stylesheet">
   <title>Purgatorio Builder v0.4</title>
   <style>
@@ -1331,7 +1332,7 @@
 .weapon-grid {
   position: absolute;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); 
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); 
   gap: 12px;
   padding: 10px 5px;
   height: 83%;
@@ -1359,7 +1360,70 @@
   margin-top: 6px;
 }
 
+.weapon-grid, .ability-grid {
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); 
+}
 
+.weapon-card, .ability-card {
+  width: 100%;
+  padding-bottom: 100%; 
+}
+
+.weapon-card .weapon-name {
+  position: absolute;
+  top: 8px;
+  left: 5px;
+  color: #aa7529;
+  font-family: monospace;
+  
+  font-size: clamp(10px, 3vw, 19px); 
+  
+  font-weight: bold;
+  z-index: 2;
+  text-shadow: 1px 1px 2px #000;
+  pointer-events: none;
+  
+  width: 90%; 
+  word-wrap: break-word; 
+  line-height: 1.1;
+}
+
+.weapon-card .weapon-grade {
+  position: absolute;
+  bottom: 20px;
+  right: 5px;
+  color: #c4c4c4;
+  font-family: monospace;
+  
+  font-size: clamp(12px, 3vw, 22px);
+  
+  font-weight: bold;
+  z-index: 2;
+  text-shadow: 1px 1px 2px #000;
+  pointer-events: none;
+}
+
+.weapon-card .weapon-slots {
+  position: absolute;
+  bottom: 0px;
+  right: 5px;
+  color: #664f2d;
+  font-family: monospace;
+  
+  font-size: clamp(10px, 2.5vw, 22px);
+  
+  font-weight: bold;
+  z-index: 2;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.ability-card .weapon-name {
+  font-size: clamp(10px, 3vw, 19px);
+  width: 90%;
+  word-wrap: break-word;
+  line-height: 1.1;
+}
 
 .weapon-card {
   position: relative;
@@ -1415,14 +1479,11 @@
   left: 5px;
   color: #aa7529;
   font-family: monospace;
-  font-size: clamp(12px, 2.5vw, 19px); 
+  font-size: 19px;
   font-weight: bold;
   z-index: 2;
   text-shadow: 1px 1px 2px #000;
   pointer-events: none;
-  width: 90%; 
-  word-wrap: break-word;
-  line-height: 1.1;
 }
 
 .weapon-card .weapon-icon {
@@ -1441,7 +1502,7 @@
   right: 5px;
   color: #c4c4c4;
   font-family: monospace;
-  font-size: clamp(12px, 2.5vw, 22px);
+  font-size: 22px;
   font-weight: bold;
   z-index: 2;
   text-shadow: 1px 1px 2px #000;
@@ -1454,7 +1515,7 @@
   right: 5px;
   color: #664f2d;
   font-family: monospace;
-  font-size: clamp(10px, 2vw, 22px);
+  font-size: 22px;
   font-weight: bold;
   z-index: 2;
   text-transform: uppercase;
