@@ -1332,20 +1332,22 @@
 .weapon-grid {
   position: absolute;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); 
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); 
+
+  gap: 20px 12px; 
+  
   padding: 10px 5px;
-  height: 83%;
+  height: 85%;
   width: 36.5%;
   left: 0%;
-  bottom: 10% ;
+  bottom: 9%;
   overflow-y: auto;
   align-content: start;
-
   background: linear-gradient(to top, #171717 0%, #100110 100%);
   border: 3px solid #312821;
   border-radius: 8px;
   padding: 15px;
+  box-sizing: border-box;
 }
 
 .weapon-grade-section {
@@ -1430,13 +1432,13 @@
   background: linear-gradient(to top, #120e0f 0%, #0c050c 100%);
   border: 2px solid #593e27;
   border-radius: 12px;
-  
   width: 100%;
   padding-bottom: 100%; 
   
+  overflow: hidden; 
+  
   cursor: pointer;
   transition: border-color 0.2s, box-shadow 0.2s;
-  overflow: hidden;
   box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
   box-sizing: border-box;
 }
@@ -1479,13 +1481,18 @@
   left: 5px;
   color: #aa7529;
   font-family: monospace;
-  font-size: 19px;
+
+  font-size: clamp(9px, 3vw, 19px); 
+  
   font-weight: bold;
   z-index: 2;
   text-shadow: 1px 1px 2px #000;
   pointer-events: none;
-}
 
+  width: 90%; 
+  word-wrap: break-word; 
+  line-height: 1.1;
+}
 .weapon-card .weapon-icon {
   position: absolute;
   inset: 0;
