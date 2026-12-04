@@ -1331,7 +1331,7 @@
 .weapon-grid {
   position: absolute;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); 
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); 
   gap: 12px;
   padding: 10px 5px;
   height: 83%;
@@ -1415,11 +1415,14 @@
   left: 5px;
   color: #aa7529;
   font-family: monospace;
-  font-size: 19px;
+  font-size: clamp(12px, 2.5vw, 19px); 
   font-weight: bold;
   z-index: 2;
   text-shadow: 1px 1px 2px #000;
   pointer-events: none;
+  width: 90%; 
+  word-wrap: break-word;
+  line-height: 1.1;
 }
 
 .weapon-card .weapon-icon {
@@ -1438,7 +1441,7 @@
   right: 5px;
   color: #c4c4c4;
   font-family: monospace;
-  font-size: 22px;
+  font-size: clamp(12px, 2.5vw, 22px);
   font-weight: bold;
   z-index: 2;
   text-shadow: 1px 1px 2px #000;
@@ -1451,7 +1454,7 @@
   right: 5px;
   color: #664f2d;
   font-family: monospace;
-  font-size: 22px;
+  font-size: clamp(10px, 2vw, 22px);
   font-weight: bold;
   z-index: 2;
   text-transform: uppercase;
